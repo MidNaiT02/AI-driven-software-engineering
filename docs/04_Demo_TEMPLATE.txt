@@ -1,0 +1,12 @@
+TSIS #01 DEMO RECORD — COMPLETE BEFORE SUBMISSION
+
+Student: Abilkaiyr Akzhigitov
+Public HTTPS URL: [PENDING]
+InfinityFree subdomain: [PENDING]
+Final repository URL: https://github.com/MidNaiT02/information-systems (confirm exact release path / branch)
+Final commit identifier: [PENDING]
+Launch date: [PENDING]
+Tested browsers/devices: [PENDING]
+Test accounts: Not applicable (portfolio contains no authentication).
+Known limitations: Spotify availability depends on account/region; external media rights must be reviewed; language copy requires human verification; [add real hosting limitations].
+Screenshots: [attach home, theme switching, all language modes, mobile layout, case study, collection details].

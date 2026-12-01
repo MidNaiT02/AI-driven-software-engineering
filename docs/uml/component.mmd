@@ -1,0 +1,10 @@
+flowchart TD
+  Pages[Static HTML pages] --> CSS[Shared CSS + theme variables]
+  Pages --> SiteJS[site.js: theme, transitions, progress]
+  Pages --> I18N[i18n.js: language preference / labels]
+  Pages --> MusicJS[music.js: Spotify Embed + canvas wave]
+  Pages --> TerminalJS[terminal.js: command allow-list]
+  SiteJS --> LocalStorage[(Browser localStorage)]
+  I18N --> LocalStorage
+  MusicJS --> Spotify[Spotify Embed API]
+  Pages --> Media[Local + credited remote media assets]

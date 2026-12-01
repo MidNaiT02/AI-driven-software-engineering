@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor Visitor
+rectangle "Abilkaiyr Portfolio" {
+  usecase "View profile" as UC1
+  usecase "Browse a collection" as UC2
+  usecase "Open an individual detail page" as UC3
+  usecase "Switch visual theme" as UC4
+  usecase "Switch language (EN / KK / RU)" as UC5
+  usecase "Play Spotify playlist" as UC6
+  usecase "View Hotel Booking case study" as UC7
+  usecase "Print / save CV" as UC8
+  usecase "Contact owner" as UC9
+}
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+Visitor --> UC9
+UC2 .> UC3 : includes
+@enduml

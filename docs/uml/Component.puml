@@ -1,0 +1,22 @@
+@startuml
+package "Static Portfolio" {
+  [HTML Pages] as Pages
+  [Shared CSS / Theme Variables] as CSS
+  [site.js] as Site
+  [i18n.js] as I18N
+  [music.js] as Music
+  [terminal.js] as Terminal
+  [Local Media Assets] as Media
+}
+database "Browser localStorage" as Storage
+cloud "Spotify Embed API" as Spotify
+Pages --> CSS
+Pages --> Site
+Pages --> I18N
+Pages --> Music
+Pages --> Terminal
+Pages --> Media
+Site --> Storage : theme preference
+I18N --> Storage : language preference
+Music --> Spotify : embed / playback state
+@enduml

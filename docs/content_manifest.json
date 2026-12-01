@@ -1,0 +1,295 @@
+{
+  "items": [
+    {
+      "cat": "games",
+      "slug": "need-for-speed-most-wanted",
+      "title": "Need for Speed: Most Wanted",
+      "type": "Game · Racing",
+      "meta": "Rockport / Blacklist",
+      "year": "2005",
+      "image": "https://i.pinimg.com/originals/9c/73/06/9c73062c409be31b1483086f76ba7152.jpg",
+      "alt": "Need for Speed Most Wanted game cover",
+      "genre": "Racing · open world",
+      "detail": "A personal favourite from the racing genre.",
+      "vibe": "Adrenaline · night drives · rivalry"
+    },
+    {
+      "cat": "games",
+      "slug": "mass-effect",
+      "title": "Mass Effect",
+      "type": "Game · Sci-fi RPG",
+      "meta": "Systems Alliance / N7",
+      "year": "2007–2017",
+      "image": "https://images.rpgsite.net/image/da49c9a1/95328/original/masseffect-le-key-art-1x1.jpg",
+      "alt": "Mass Effect Legendary Edition key art",
+      "genre": "Science fiction · role-playing",
+      "detail": "The N7 / tactical sci-fi aesthetic is also the visual inspiration for this portfolio’s default theme.",
+      "vibe": "Space · choices · discovery"
+    },
+    {
+      "cat": "games",
+      "slug": "resident-evil",
+      "title": "Resident Evil",
+      "type": "Game · Survival horror",
+      "meta": "Umbrella / Survival archive",
+      "year": "1996–present",
+      "image": "https://cdn.mos.cms.futurecdn.net/cmP8kbc4BCpGQLp93K8ZMP.jpg",
+      "alt": "Resident Evil series game key art",
+      "genre": "Survival horror · action",
+      "detail": "A favourite for its survival systems, environmental storytelling and suspense.",
+      "vibe": "Suspense · survival · biohazards"
+    },
+    {
+      "cat": "anime",
+      "slug": "your-name",
+      "title": "Your Name",
+      "type": "Anime · Feature film",
+      "meta": "Makoto Shinkai / 2016",
+      "year": "2016",
+      "image": "https://areajugones.sport.es/wp-content/uploads/2023/02/your-name-417x588.jpg",
+      "alt": "Your Name anime film poster",
+      "genre": "Romance · fantasy · drama",
+      "detail": "A story about connection, time and the traces people leave in one another’s lives.",
+      "vibe": "Memory · distance · connection"
+    },
+    {
+      "cat": "anime",
+      "slug": "i-want-to-eat-your-pancreas",
+      "title": "I Want to Eat Your Pancreas",
+      "type": "Anime · Feature film",
+      "meta": "Animated drama",
+      "year": "2018",
+      "image": "https://i.pinimg.com/originals/1a/82/e1/1a82e13747ed52a173d894f55465fca5.jpg",
+      "alt": "I Want to Eat Your Pancreas anime film poster",
+      "genre": "Drama · slice of life",
+      "detail": "A reflective story about friendship and appreciating the present.",
+      "vibe": "Friendship · time · emotion"
+    },
+    {
+      "cat": "anime",
+      "slug": "attack-on-titan",
+      "title": "Attack on Titan",
+      "type": "Anime · Television series",
+      "meta": "Dark fantasy / action",
+      "year": "2013–2023",
+      "image": "https://www.yourdecoration.at/cdn/shop/files/gbeye-fp3463-attack-on-titan-key-art-poster-61x91-5cm_40cd6ffc-9c1d-4f93-a741-da469d5e011b.jpg?v=1767619903",
+      "alt": "Attack on Titan key art poster",
+      "genre": "Dark fantasy · action · mystery",
+      "detail": "A large-scale story about survival, truth and the consequences of conflict.",
+      "vibe": "Freedom · mystery · survival"
+    },
+    {
+      "cat": "anime",
+      "slug": "cyberpunk-edgerunners",
+      "title": "Cyberpunk: Edgerunners",
+      "type": "Anime · Television series",
+      "meta": "Night City / Netflix",
+      "year": "2022",
+      "image": "https://cdn.myanimelist.net/images/anime/1818/117402l.jpg",
+      "alt": "Cyberpunk: Edgerunners anime key art",
+      "genre": "Cyberpunk · action · drama",
+      "detail": "A short, intense story about ambition, loyalty and the cost of surviving Night City.",
+      "vibe": "Neon · chosen family · survival"
+    },
+    {
+      "cat": "anime",
+      "slug": "your-lie-in-april",
+      "title": "Your Lie in April",
+      "type": "Anime · Television series",
+      "meta": "Music / coming of age",
+      "year": "2014–2015",
+      "image": "https://www.anime-planet.com/images/anime/covers/your-lie-in-april-7119.jpg",
+      "alt": "Your Lie in April anime series poster",
+      "genre": "Music · drama · romance",
+      "detail": "A story about expression, loss and learning to listen again.",
+      "vibe": "Music · memory · growth"
+    },
+    {
+      "cat": "movies",
+      "slug": "interstellar",
+      "title": "Interstellar",
+      "type": "Film",
+      "meta": "Christopher Nolan",
+      "year": "2014",
+      "image": "https://cdn.ome.lt/legacy/images/galerias/Interstellar/Interstellar-Poster-18Set2014-1.jpg",
+      "alt": "Interstellar movie poster",
+      "genre": "Science fiction · adventure",
+      "detail": "One of my favourite examples of science fiction with emotional stakes.",
+      "vibe": "Space · time · family"
+    },
+    {
+      "cat": "movies",
+      "slug": "arrival",
+      "title": "Arrival",
+      "type": "Film",
+      "meta": "Denis Villeneuve",
+      "year": "2016",
+      "image": "https://www.impawards.com/2016/posters/arrival_ver12_xxlg.jpg",
+      "alt": "Arrival movie poster",
+      "genre": "Science fiction · mystery",
+      "detail": "A reflective film about language, choice and perspective.",
+      "vibe": "Language · perception · time"
+    },
+    {
+      "cat": "movies",
+      "slug": "harry-potter-films",
+      "title": "Harry Potter (Films)",
+      "type": "Film series",
+      "meta": "Wizarding world",
+      "year": "2001–2011",
+      "image": "https://artofthemovies.co.uk/cdn/shop/products/harry_potter_and_the_sorcerers_stone_ver5_xlg.jpg?v=1641232842&width=900",
+      "alt": "Harry Potter and the Philosopher’s Stone film poster",
+      "genre": "Fantasy · adventure",
+      "detail": "The films are a nostalgic part of my fantasy watchlist.",
+      "vibe": "Friendship · magic · growing up"
+    },
+    {
+      "cat": "movies",
+      "slug": "game-of-thrones",
+      "title": "Game of Thrones",
+      "type": "Television series",
+      "meta": "Westeros",
+      "year": "2011–2019",
+      "image": "https://web.static.nowtv.com/images/NOWTV_2026/Design_Assets/Ents%20%26%20Max/Bespoke%20pages/SEO%20Poster/GameOfThrones_poster.jpg?downsize=3840%3A%2A&output-format=webp&output-quality=75",
+      "alt": "Game of Thrones series poster",
+      "genre": "Epic fantasy · political drama",
+      "detail": "A character-driven fantasy with large-scale world-building.",
+      "vibe": "Power · alliances · consequence"
+    },
+    {
+      "cat": "movies",
+      "slug": "a-knight-of-the-seven-kingdoms",
+      "title": "A Knight of the Seven Kingdoms",
+      "type": "Television series",
+      "meta": "The Seven Kingdoms",
+      "year": "2026",
+      "image": "https://images.cybersport.ru/images/as-is/plain/47/47a5f851-a2b8-4966-a6ac-260f6582da55.jpg",
+      "alt": "A Knight of the Seven Kingdoms poster",
+      "genre": "Fantasy · adventure",
+      "detail": "Included as a current addition to my fantasy watchlist.",
+      "vibe": "Knightly journeys · friendship · fantasy"
+    },
+    {
+      "cat": "movies",
+      "slug": "better-call-saul",
+      "title": "Better Call Saul",
+      "type": "Television series",
+      "meta": "Albuquerque / character drama",
+      "year": "2015–2022",
+      "image": "https://www.impawards.com/tv/posters/better_call_saul_ver5_xlg.jpg",
+      "alt": "Better Call Saul series poster",
+      "genre": "Crime · character drama",
+      "detail": "A favourite example of patient, character-led storytelling.",
+      "vibe": "Identity · ambition · consequences"
+    },
+    {
+      "cat": "books",
+      "slug": "the-master-and-margarita",
+      "title": "The Master and Margarita",
+      "type": "Book",
+      "meta": "Mikhail Bulgakov",
+      "year": "Published 1967 (first book edition)",
+      "image": "https://arundelbooks.cdn.bibliopolis.com/pictures/646470.jpg?auto=webp&v=1744335241",
+      "alt": "The Master and Margarita book cover",
+      "genre": "Classic · satirical fantasy",
+      "detail": "A classic that rewards attention to its layers and symbols.",
+      "vibe": "Satire · philosophy · imagination"
+    },
+    {
+      "cat": "books",
+      "slug": "fire-and-blood",
+      "title": "Fire & Blood",
+      "type": "Book",
+      "meta": "George R. R. Martin",
+      "year": "2018",
+      "image": "https://ak-asset.jarir.com/akeneo-prod/asset/m1images/5/3/537861.jpg",
+      "alt": "Fire and Blood book cover",
+      "genre": "Epic fantasy · fictional history",
+      "detail": "A companion to the wider world of Westeros.",
+      "vibe": "Dynasty · history · dragons"
+    },
+    {
+      "cat": "books",
+      "slug": "harry-potter-books",
+      "title": "Harry Potter (Books)",
+      "type": "Book series",
+      "meta": "J. K. Rowling",
+      "year": "1997–2007",
+      "image": "https://media.app.artisio.co/media/104cbde6-0d38-43cb-9e0f-bb721ef57bcf/inventory/e7e3861d-916e-489a-b7be-c2c4483f7bd4/50018c9f-747b-4f6c-9ef4-b0bd2a339e76/0001_tqqCCS_original.jpg",
+      "alt": "Harry Potter and the Philosopher’s Stone book cover",
+      "genre": "Fantasy · coming of age",
+      "detail": "A series that makes the act of growing up part of the fantasy.",
+      "vibe": "Magic · friendship · growth"
+    }
+  ],
+  "artists": [
+    {
+      "slug": "linkin-park",
+      "name": "Linkin Park",
+      "genre": "Alternative rock / nu metal",
+      "spotifyArtistId": "6XyY86QOPPrYVGvF9ch6wz"
+    },
+    {
+      "slug": "tatu",
+      "name": "T.A.T.U.",
+      "genre": "Electronic pop",
+      "spotifyArtistId": "2Q3eZMfDQgT8MhPowKFXYO"
+    },
+    {
+      "slug": "arctic-monkeys",
+      "name": "Arctic Monkeys",
+      "genre": "Indie rock",
+      "spotifyArtistId": "7Ln80lUS6He07XvHI8qqHH"
+    },
+    {
+      "slug": "south-arcade",
+      "name": "South Arcade",
+      "genre": "Alternative rock",
+      "spotifyArtistId": "3vEL65ycUboLH76pgdtqlF"
+    },
+    {
+      "slug": "the-eyeshadow",
+      "name": "The Eyeshadow",
+      "genre": "Alternative / indie",
+      "spotifyArtistId": "7CJKLUAzf8UC3mOJ23TJcA"
+    },
+    {
+      "slug": "three-days-grace",
+      "name": "Three Days Grace",
+      "genre": "Hard rock",
+      "spotifyArtistId": "2xiIXseIJcq3nG7C8fHeBj"
+    },
+    {
+      "slug": "deftones",
+      "name": "Deftones",
+      "genre": "Alternative metal",
+      "spotifyArtistId": "6Ghvu1VvMGScGpOUJBAHNH"
+    },
+    {
+      "slug": "paramore",
+      "name": "Paramore",
+      "genre": "Pop punk / alternative",
+      "spotifyArtistId": "74XFHRwlV6OrjEM0A2NCMF"
+    }
+  ],
+  "playlists": [
+    {
+      "slug": "official-upbeat-mix",
+      "name": "Official / Upbeat Mix",
+      "theme": "official",
+      "id": "37i9dQZF1EVJHK7Q1TBABQ"
+    },
+    {
+      "slug": "mass-effect-sci-fi-mix",
+      "name": "Mass Effect / Sci-Fi Mix",
+      "theme": "mass-effect",
+      "id": "0cf3Aqb7GeyXHY4eIKFKcP"
+    },
+    {
+      "slug": "gta-vice-city-mix",
+      "name": "GTA VI / Vice City Mix",
+      "theme": "gta",
+      "id": "359kPloDaoWnejGP6mxSi0"
+    }
+  ]
+}

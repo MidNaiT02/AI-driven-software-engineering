@@ -1,0 +1,19 @@
+# TSIS #01 Reflection — Draft (400–600 words required)
+
+**Student completion required:** replace bracketed fields and verify the final text is 400–600 words before PDF export. Do not submit this placeholder unchanged.
+
+I began this project with the goal of creating a personal website that could present my education, project work and interests in one place. The first version focused on the basic portfolio structure: a home page, education and achievement sections, and separate collections for games, music, anime, movies and books. During development, the site grew into a multi-page project with three visual themes: Mass Effect, GTA VI / Vice City and Official / 007.
+
+The most important design decision was to keep one semantic page structure and use CSS variables and a `data-theme` attribute to switch the visual system. This reduced duplication and let the same content be expressed through three distinct interfaces. A second decision was to use a static multi-page architecture with Vanilla JavaScript. This keeps deployment simple for free static hosting and makes individual collection URLs easy to share, although it means navigation and repeated page shells must be kept consistent.
+
+The Hotel Booking System was selected as the primary case study because it demonstrates more engineering work than a purely visual page. The case study describes the guest and staff roles, reservation flow, loyalty logic and operations features. It also identifies limitations, including simulated payments. The website includes one page for each game, anime title, film/series, book, music artist and playlist so that the interests section is more than a set of decorative cards.
+
+AI assistance was used for [describe the actual tools/models and dates], including planning, code generation, debugging and review. I inspected and changed generated code rather than treating outputs as automatically correct. Examples include [accepted suggestions and evidence], [a corrected suggestion and evidence], and [a rejected suggestion with reason]. The complete prompts and responses are attached separately in the AI evidence PDF.
+
+Testing covered [list exact automated tests], [list browser/viewport checks], and [describe the peer test with date and feedback]. The most important defects found were [defects] and the corrections were [corrections]. Remaining limitations include [verified limitations].
+
+The final deployment was completed on [date] at [HTTPS InfinityFree URL], using source revision [commit hash]. I tested [list tested paths and languages] and captured [screenshots/evidence].
+
+The next improvement I would prioritise is [specific next step], followed by [second improvement]. I also want to improve the mobile experience, reduce dependence on third-party image hosts, and make the language switcher cover every paragraph and metadata field rather than only the main interface labels. These decisions should be driven by test results and reviewer feedback, not by visual preference alone.
+
+One limitation of this project is that a visual prototype can look complete while still lacking evidence of quality. For that reason, I need to keep the test traceability table, asset permissions and launch record connected to the actual release. I must also be able to explain the purpose of every JavaScript module, the theme and language storage approach, the Spotify embed limitations, and the reason the terminal only accepts a fixed command list. The project is complete only when the public version and its evidence package agree with the code that I can explain during the demonstration. This project taught me that a polished interface is only one part of software engineering: requirements, privacy, maintainable architecture, testing, review and deployment evidence are equally important.

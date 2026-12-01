@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor Visitor
+  participant Page as Portfolio Page
+  participant Theme as site.js
+  participant Store as localStorage
+  Visitor->>Page: Select visual theme
+  Page->>Theme: setTheme(theme)
+  Theme->>Store: save portfolio-theme-v2
+  Theme-->>Page: update data-theme + portrait
+  Visitor->>Page: Navigate to another page
+  Page->>Theme: intercept internal link
+  Theme->>Store: sessionStorage arrival marker
+  Theme-->>Visitor: play theme-specific transition
+  Page->>Page: load destination HTML
+  Page->>Theme: restore theme from localStorage

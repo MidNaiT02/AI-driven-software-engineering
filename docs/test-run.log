@@ -1,0 +1,23 @@
+Portfolio verification log
+Date: 2026-12-01
+Project: Abilkaiyr personal portfolio
+
+Automated checks:
+- Python unittest discovery: 19 tests passed, 0 failed.
+- Node syntax check: 6 JavaScript files passed.
+- HTML page count: 43.
+- Uploaded screenshot evidence included: 27 WebP screenshots.
+- Evidence page contains 8 TSIS task rows.
+- Local link and local asset checks: passed via test_site.py.
+
+Browser/deployment checks:
+- Chromium interaction test attempted, but the runtime blocked local/file navigation with ERR_BLOCKED_BY_ADMINISTRATOR.
+- Do not interpret the attempted browser check as a successful visual or interaction test.
+- Public HTTPS deployment, mobile device test, peer testing, and instructor checkpoint approval remain to be completed by the student.
+
+Key remaining TSIS items:
+- Human review of all English/Kazakh/Russian content and page metadata.
+- Confirm media rights and permissions.
+- Preserve exact initial AI prompt/output and at least 6 complete AI exchanges.
+- Record AI code-review decisions (3 accepted, 1 corrected, 1 rejected).
+- Complete real InfinityFree HTTPS deployment, live tests, final commit/release details and 400–600 word reflection.
