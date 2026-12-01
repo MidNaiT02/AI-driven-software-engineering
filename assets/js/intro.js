@@ -5,16 +5,23 @@
 
   const skip = intro.querySelector('[data-intro-skip]');
   const replay = document.querySelector('[data-intro-replay]');
+  const progressFill = intro.querySelector('#intro-progress-fill');
+  const progressText = intro.querySelector('#intro-progress-text');
+  const percent = intro.querySelector('.intro-percent');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const background = () => document.querySelectorAll('.site-header, main, .site-footer');
   let closeTimer = 0;
   let removeTimer = 0;
+  let frame = 0;
   let dismissed = false;
+  let startTime = 0;
+  const duration = 4600;
 
   function dismiss() {
     if (dismissed) return;
     dismissed = true;
     window.clearTimeout(closeTimer);
+    window.cancelAnimationFrame(frame);
     intro.classList.remove('is-playing');
     intro.classList.add('is-exiting');
     intro.setAttribute('aria-hidden', 'true');
@@ -31,24 +38,44 @@
     }
   }
 
+  function updateProgress(timestamp) {
+    if (dismissed) return;
+    if (!startTime) startTime = timestamp;
+    const elapsed = timestamp - startTime;
+    const ratio = Math.min(elapsed / duration, 1);
+    // Smooth, fast-start / gentle-finish progress instead of a fake random loader.
+    const eased = 1 - Math.pow(1 - ratio, 1.65);
+    const value = Math.round(eased * 100);
+    if (progressFill) progressFill.style.width = `${value}%`;
+    if (progressText) progressText.textContent = `INITIALIZING PORTFOLIO... ${value}%`;
+    if (percent) percent.textContent = `${String(value).padStart(2, '0')}%`;
+    if (ratio < 1) frame = window.requestAnimationFrame(updateProgress);
+    else closeTimer = window.setTimeout(dismiss, 450);
+  }
+
   function play() {
     window.clearTimeout(closeTimer);
     window.clearTimeout(removeTimer);
+    window.cancelAnimationFrame(frame);
     dismissed = false;
+    startTime = 0;
     intro.hidden = false;
     intro.setAttribute('aria-hidden', 'false');
     intro.classList.remove('is-exiting', 'is-playing', 'intro-static');
     document.body.classList.add('intro-active');
     background().forEach((node) => { node.inert = true; });
-    // Force a style boundary so replay reliably restarts CSS animations.
+    if (progressFill) progressFill.style.width = '0%';
+    if (progressText) progressText.textContent = 'INITIALIZING PORTFOLIO... 0%';
+    if (percent) percent.textContent = '00%';
     void intro.offsetWidth;
     if (reducedMotion.matches) {
       intro.classList.add('intro-static');
-      closeTimer = window.setTimeout(dismiss, 1500);
+      closeTimer = window.setTimeout(dismiss, 1200);
     } else {
       intro.classList.add('is-playing');
-      closeTimer = window.setTimeout(dismiss, 5200);
+      frame = window.requestAnimationFrame(updateProgress);
     }
+    try { sessionStorage.setItem('portfolio-intro-played', 'true'); } catch (_) {}
     skip?.focus({ preventScroll: true });
   }
 
@@ -57,5 +84,13 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !dismissed && !intro.hidden) dismiss();
   });
+
+  let alreadyPlayed = false;
+  try { alreadyPlayed = sessionStorage.getItem('portfolio-intro-played') === 'true'; } catch (_) {}
+  if (alreadyPlayed || reducedMotion.matches) {
+    intro.hidden = true;
+    intro.setAttribute('aria-hidden', 'true');
+    return;
+  }
   play();
 })();

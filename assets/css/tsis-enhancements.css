@@ -558,3 +558,162 @@ body.intro-active { overflow: hidden; }
 .tsis-table tbody th { color:var(--accent); font:600 12px var(--mono); }
 .status-partial,.status-pending { display:inline-block; padding:4px 7px; border:1px solid var(--line); font:500 9px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
 .status-pending { color:#f0b36d; border-color:#f0b36d66; }
+
+
+/* Theme-specific full-screen intro refinement */
+.portfolio-intro {
+  min-height: 100svh;
+  min-height: 100vh;
+  padding: clamp(24px,5vw,72px);
+  box-sizing: border-box;
+}
+.portfolio-intro .intro-center {
+  width: min(92vw, 1180px);
+}
+.portfolio-intro .intro-center h1 {
+  position: relative;
+  font-size: clamp(3rem,10vw,8rem);
+  line-height: .9;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+.portfolio-intro .intro-center h1 em { display: inline-block; }
+.portfolio-intro .intro-progress { width: min(300px,75vw); }
+.portfolio-intro .intro-status { width: min(300px,75vw); }
+.portfolio-intro .intro-progress span { width: 0; }
+.portfolio-intro .intro-percent::after { content: none !important; animation: none !important; }
+.portfolio-intro .intro-grid { transition: opacity .3s ease; }
+
+/* Mass Effect: N7 terminal / scanline glitch */
+:root[data-theme="mass-effect"] .portfolio-intro {
+  background: #07111d;
+  color: #67d7ee;
+  border-bottom: 2px solid #67d7ee;
+}
+:root[data-theme="mass-effect"] .portfolio-intro .intro-grid {
+  opacity: .8;
+  background-image:
+    linear-gradient(rgba(103,215,238,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(103,215,238,.055) 1px,transparent 1px);
+  background-size: 30px 30px;
+  mask-image: none;
+}
+:root[data-theme="mass-effect"] .portfolio-intro::before {
+  background: radial-gradient(ellipse at 50% 45%,rgba(103,215,238,.18),transparent 48%);
+}
+:root[data-theme="mass-effect"] .portfolio-intro .intro-center h1 {
+  color: #fff;
+  font-family: 'Space Grotesk',sans-serif;
+}
+:root[data-theme="mass-effect"] .portfolio-intro .intro-center h1 em {
+  color: #67d7ee;
+  font-style: normal;
+}
+:root[data-theme="mass-effect"] .portfolio-intro .glitch::before,
+:root[data-theme="mass-effect"] .portfolio-intro .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .62;
+  white-space: pre-wrap;
+}
+:root[data-theme="mass-effect"] .portfolio-intro .glitch::before {
+  color: #ff00c1;
+  transform: translateX(3px);
+  animation: portfolio-glitch-a 2.4s infinite steps(2,end);
+}
+:root[data-theme="mass-effect"] .portfolio-intro .glitch::after {
+  color: #00fff9;
+  transform: translateX(-3px);
+  animation: portfolio-glitch-b 2.8s infinite steps(2,end);
+}
+:root[data-theme="mass-effect"] .portfolio-intro .intro-logo {
+  border-color: #67d7ee;
+  color: #67d7ee;
+  box-shadow: 0 0 22px rgba(103,215,238,.16);
+}
+
+/* Official: quiet, cinematic, editorial reveal */
+:root[data-theme="official"] .portfolio-intro {
+  background: #f2f0e9;
+  color: #0f1e2e;
+}
+:root[data-theme="official"] .portfolio-intro::before {
+  background: radial-gradient(ellipse at 50% 40%,rgba(178,139,66,.12),transparent 52%);
+}
+:root[data-theme="official"] .portfolio-intro .intro-grid {
+  opacity: .16;
+  background-image: linear-gradient(#0f1e2e 1px,transparent 1px),linear-gradient(90deg,#0f1e2e 1px,transparent 1px);
+}
+:root[data-theme="official"] .portfolio-intro .intro-center h1 {
+  color: #0f1e2e;
+  font-family: 'Playfair Display',serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  text-transform: none;
+  text-shadow: none;
+}
+:root[data-theme="official"] .portfolio-intro .intro-center h1 em {
+  color: #b28b42;
+  font-style: italic;
+}
+:root[data-theme="official"] .portfolio-intro .intro-kicker,
+:root[data-theme="official"] .portfolio-intro .intro-role { color: #9a7837; }
+:root[data-theme="official"] .portfolio-intro .intro-logo { border-color: #b28b42; color: #b28b42; }
+:root[data-theme="official"] .portfolio-intro .intro-logo b { color: #0f1e2e; }
+:root[data-theme="official"] .portfolio-intro .intro-progress { background: rgba(15,30,46,.12); }
+:root[data-theme="official"] .portfolio-intro .intro-progress span { background: #b28b42; box-shadow: none; }
+:root[data-theme="official"] .portfolio-intro .intro-skip { border-color: #0f1e2e; color: #0f1e2e; }
+:root[data-theme="official"] .portfolio-intro .intro-skip:hover { background: #0f1e2e; color: #f2f0e9; }
+
+/* GTA / Vice City: neon sunset and chromatic title */
+:root[data-theme="gta"] .portfolio-intro {
+  background: linear-gradient(145deg,#180e28 0%,#27143a 55%,#3b1a5a 100%);
+  color: #ff4f9a;
+}
+:root[data-theme="gta"] .portfolio-intro::before {
+  inset: 0;
+  background: linear-gradient(0deg,rgba(255,79,154,.24),transparent 52%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,173,98,.22),transparent 55%);
+}
+:root[data-theme="gta"] .portfolio-intro .intro-grid {
+  opacity: .32;
+  background-image: linear-gradient(rgba(255,79,154,.14) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,79,154,.14) 1px,transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom,transparent,#000 55%);
+}
+:root[data-theme="gta"] .portfolio-intro .intro-center h1 {
+  color: #fff;
+  font-family: 'Space Grotesk',sans-serif;
+  text-shadow: 4px 4px 0 rgba(24,14,40,.9), 5px 0 #00e5ff, -5px 0 #ff2e88;
+}
+:root[data-theme="gta"] .portfolio-intro .intro-center h1 em { color: #ffad62; font-style: normal; }
+:root[data-theme="gta"] .portfolio-intro .intro-role { color: #ffad62; }
+:root[data-theme="gta"] .portfolio-intro .intro-logo { border-color: #ff4f9a; color: #ff4f9a; box-shadow: 0 0 26px rgba(255,79,154,.25); }
+:root[data-theme="gta"] .portfolio-intro .intro-progress span { background: linear-gradient(90deg,#ff4f9a,#ffad62); box-shadow: 0 0 14px #ff4f9a; }
+:root[data-theme="gta"] .portfolio-intro .intro-skip { border-color: #ff4f9a; color: #ff4f9a; }
+:root[data-theme="gta"] .portfolio-intro .intro-skip:hover { background: #ff4f9a; color: #180e28; }
+
+@keyframes portfolio-glitch-a {
+  0%,88%,100% { clip-path: inset(0 0 100% 0); }
+  90% { clip-path: inset(12% 0 68% 0); }
+  93% { clip-path: inset(54% 0 24% 0); }
+  96% { clip-path: inset(78% 0 4% 0); }
+}
+@keyframes portfolio-glitch-b {
+  0%,84%,100% { clip-path: inset(100% 0 0 0); }
+  86% { clip-path: inset(42% 0 38% 0); }
+  90% { clip-path: inset(8% 0 76% 0); }
+  94% { clip-path: inset(66% 0 12% 0); }
+}
+@media (max-width: 620px) {
+  .portfolio-intro { padding: 24px 18px; }
+  .portfolio-intro .intro-center h1 { font-size: clamp(2.6rem,12vw,5rem); }
+  .intro-corner-tl { top: 18px; left: 18px; }
+  .portfolio-intro .intro-skip { right: 18px; bottom: 18px; }
+}

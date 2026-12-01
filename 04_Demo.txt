@@ -3,7 +3,8 @@ TSIS #01 DEMO RECORD — COMPLETE BEFORE SUBMISSION
 Student: Abilkaiyr Akzhigitov
 Public HTTPS URL: [PENDING — deploy to an InfinityFree free subdomain]
 InfinityFree subdomain: [PENDING]
-Final repository URL: https://github.com/MidNaiT02/information-systems/tree/main/hotel_booking_product (confirm whether portfolio source is in this path or a separate repository)
+Final portfolio repository URL: https://github.com/MidNaiT02/AI-driven-software-engineering (confirm after pushing the portfolio source)
+Hotel Booking System source repository: https://github.com/MidNaiT02/information-systems/tree/main/hotel_booking_product
 Final commit identifier: [PENDING]
 Launch date: [PENDING]
 Tested browsers/devices: [PENDING — record actual browsers and devices]
