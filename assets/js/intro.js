@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const T = (key, fallback, vars) => (window.PortfolioI18N ? window.PortfolioI18N.t(key, vars) : (fallback || key).replace(/\{(\w+)\}/g, (m, n) => (vars && vars[n] !== undefined ? vars[n] : m)));
+  const progressLabel = (value) => T('introProgress', 'INITIALIZING PORTFOLIO... {n}%', { n: value });
   const intro = document.getElementById('portfolio-intro');
   if (!intro || document.body.dataset.page !== 'index') return;
 
@@ -48,7 +50,7 @@
     const eased = 1 - Math.pow(1 - ratio, 1.65);
     const value = Math.round(eased * 100);
     if (progressFill) progressFill.style.width = `${value}%`;
-    if (progressText) progressText.textContent = `INITIALIZING PORTFOLIO... ${value}%`;
+    if (progressText) progressText.textContent = progressLabel(value);
     if (ratio < 1) frame = window.requestAnimationFrame(updateProgress);
     else closeTimer = window.setTimeout(dismiss, 450);
   }
@@ -65,7 +67,7 @@
     document.body.classList.add('intro-active');
     background().forEach((node) => { node.inert = true; });
     if (progressFill) progressFill.style.width = '0%';
-    if (progressText) progressText.textContent = 'INITIALIZING PORTFOLIO... 0%';
+    if (progressText) progressText.textContent = progressLabel(0);
     void intro.offsetWidth;
     if (reducedMotion.matches) {
       intro.classList.add('intro-static');

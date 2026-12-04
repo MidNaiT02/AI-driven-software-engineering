@@ -1,24 +1,37 @@
 (() => {
   'use strict';
 
+  const T = (key, fallback, vars) => (window.PortfolioI18N ? window.PortfolioI18N.t(key, vars) : (fallback || key).replace(/\{(\w+)\}/g, (m, n) => (vars && vars[n] !== undefined ? vars[n] : m)));
+
+  const STATUS = {
+    'PAUSED / WAITING': 'musicPausedWaiting',
+    'MOTION REDUCED BY SYSTEM': 'musicMotionReduced',
+    'PLAYING IN SPOTIFY': 'musicPlaying',
+    'PLAYBACK STATE UNAVAILABLE': 'musicUnavailable',
+    'WAITING FOR PLAYBACK': 'musicWaiting',
+    'BUFFERING IN SPOTIFY': 'musicBuffering',
+    'PAUSED IN SPOTIFY': 'musicPausedSpotify',
+    'READY · PRESS PLAY': 'musicReady'
+  };
+  let statusCode = '';
   const PLAYLISTS = {
     official: {
       id: '37i9dQZF1EVJHK7Q1TBABQ',
-      title: 'Upbeat Mix',
-      description: 'The original Official-style playlist from the reference project.',
-      label: 'OFFICIAL / UPBEAT'
+      title: 'Upbeat Mix', titleKey: 'plOfficialTitle',
+      description: 'The original Official-style playlist from the reference project.', descriptionKey: 'plOfficialDesc',
+      label: 'OFFICIAL / UPBEAT', labelKey: 'plOfficialLabel'
     },
     'mass-effect': {
       id: '0cf3Aqb7GeyXHY4eIKFKcP',
-      title: 'Sci-Fi / Cyberpunk Mix',
-      description: 'The sci-fi playlist previously supplied for the futuristic style, paired here with the Mass Effect visual theme.',
-      label: 'MASS EFFECT / SCI-FI'
+      title: 'Sci-Fi / Cyberpunk Mix', titleKey: 'plMassTitle',
+      description: 'The sci-fi playlist previously supplied for the futuristic style, paired here with the Mass Effect visual theme.', descriptionKey: 'plMassDesc',
+      label: 'MASS EFFECT / SCI-FI', labelKey: 'plMassLabel'
     },
     gta: {
       id: '359kPloDaoWnejGP6mxSi0',
-      title: 'GTA VI Mix',
-      description: 'The GTA VI / Vice City playlist from the reference project.',
-      label: 'GTA VI / VICE CITY'
+      title: 'GTA VI Mix', titleKey: 'plGtaTitle',
+      description: 'The GTA VI / Vice City playlist from the reference project.', descriptionKey: 'plGtaDesc',
+      label: 'GTA VI / VICE CITY', labelKey: 'plGtaLabel'
     }
   };
 
@@ -49,14 +62,19 @@
 
   function updatePanel(key) {
     const playlist = PLAYLISTS[key];
-    title.textContent = playlist.title;
-    description.textContent = playlist.description;
-    styleLabel.textContent = playlist.label;
+    title.textContent = T(playlist.titleKey, playlist.title);
+    description.textContent = T(playlist.descriptionKey, playlist.description);
+    styleLabel.textContent = T(playlist.labelKey, playlist.label);
     choices.forEach((button) => {
       const selected = button.dataset.playlist === key;
       button.classList.toggle('is-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
+  }
+
+  function setStatus(code) {
+    statusCode = code;
+    statusLabel.textContent = T(STATUS[code], code);
   }
 
   function drawIdleWave() {
@@ -89,7 +107,7 @@
     if (animationFrame) cancelAnimationFrame(animationFrame);
     animationFrame = 0;
     drawIdleWave();
-    statusLabel.textContent = message;
+    setStatus(message);
   }
 
   function resizeCanvas() {
@@ -293,7 +311,7 @@
     }
     isPlaying = true;
     root.dataset.audioPlaying = 'true';
-    statusLabel.textContent = 'PLAYING IN SPOTIFY';
+    setStatus('PLAYING IN SPOTIFY');
     if (!animationFrame) animationFrame = requestAnimationFrame(drawWave);
   }
 
@@ -302,7 +320,7 @@
     apiFailed = true;
     window.clearTimeout(apiFallbackTimer);
     stopWave('PLAYBACK STATE UNAVAILABLE');
-    embedMount.innerHTML = `<iframe title="Spotify playlist" src="${embedUrl(selectedKey)}" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    embedMount.innerHTML = `<iframe title="${T('spotifyPlaylistTitle', 'Spotify playlist')}" src="${embedUrl(selectedKey)}" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
   }
 
   function choosePlaylist(key) {
@@ -317,7 +335,7 @@
         console.warn('Spotify could not switch playlist:', error);
       }
     } else if (apiFailed) {
-      embedMount.innerHTML = `<iframe title="Spotify playlist" src="${embedUrl(key)}" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      embedMount.innerHTML = `<iframe title="${T('spotifyPlaylistTitle', 'Spotify playlist')}" src="${embedUrl(key)}" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
     }
   }
 
@@ -350,7 +368,7 @@
       }, (embedController) => {
         controller = embedController;
         embedController.addListener('ready', () => {
-          statusLabel.textContent = 'READY · PRESS PLAY';
+          setStatus('READY · PRESS PLAY');
         });
         embedController.addListener('playback_update', handlePlaybackUpdate);
       });
@@ -359,6 +377,13 @@
       useFallbackEmbed();
     }
   };
+
+  document.addEventListener('portfolio:languagechange', () => {
+    updatePanel(selectedKey);
+    if (statusCode) setStatus(statusCode);
+    const frame = embedMount.querySelector('iframe');
+    if (frame) frame.title = T('spotifyPlaylistTitle', 'Spotify playlist');
+  });
 
   updatePanel(selectedKey);
   resizeCanvas();

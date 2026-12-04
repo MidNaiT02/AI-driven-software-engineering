@@ -1,0 +1,108 @@
+
+# ==========================================
+# PYTHON CACHE AND COMPILED FILES
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# PYTHON ENVIRONMENTS
+# ==========================================
+.venv/
+venv/
+ENV/
+env/
+
+# ==========================================
+# PYTHON TESTING AND COVERAGE
+# ==========================================
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# ==========================================
+# PLAYWRIGHT AND BROWSER TEST OUTPUT
+# ==========================================
+test-results/
+playwright-report/
+blob-report/
+
+# ==========================================
+# NODE.JS DEPENDENCIES AND CACHE
+# ==========================================
+node_modules/
+.npm/
+.eslintcache
+.stylelintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# BUILD OUTPUT
+# ==========================================
+dist/
+build/
+out/
+.tmp/
+.temp/
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# ==========================================
+# DATABASES AND LOCAL DATA
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# BACKUPS AND TEMPORARY ARCHIVES
+# ==========================================
+*.bak
+*.backup
+*.tmp
+*.temp
+*~
+*.old
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================
+# EDITORS AND IDEs
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.code-workspace
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+*.orig
+*.rej
+*.stackdump

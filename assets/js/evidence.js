@@ -19,7 +19,7 @@
 
   function language() {
     const current = document.documentElement.lang || 'en';
-    return current.startsWith('kk') ? 'kk' : current.startsWith('ru') ? 'ru' : 'en';
+    return current.startsWith('kk') ? 'kk' : current.startsWith('ru') ? 'ru' : current.startsWith('zh') ? 'zh' : current.startsWith('ja') ? 'ja' : 'en';
   }
 
   function updateCount(total) {
@@ -27,7 +27,9 @@
     const messages = {
       en: `Showing ${total} evidence ${total === 1 ? 'item' : 'items'}`,
       ru: `Показано материалов: ${total}`,
-      kk: `Көрсетілген дәлелдер саны: ${total}`
+      kk: `Көрсетілген дәлелдер саны: ${total}`,
+      zh: `显示证据数量：${total}`,
+      ja: `表示中の証拠：${total}件`
     };
     count.textContent = messages[language()];
   }

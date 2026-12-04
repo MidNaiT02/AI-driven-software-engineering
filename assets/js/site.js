@@ -4,11 +4,12 @@
   const root = document.documentElement;
   const body = document.body;
   const allowedThemes = new Set(['official', 'mass-effect', 'gta']);
-  const themeLabels = {
-    official: 'OFFICIAL / 007',
+  const T = (key, fallback, vars) => (window.PortfolioI18N ? window.PortfolioI18N.t(key, vars) : (fallback || key).replace(/\{(\w+)\}/g, (m, n) => (vars && vars[n] !== undefined ? vars[n] : m)));
+  const themeLabel = (theme) => ({
+    official: T('themeOfficial', 'OFFICIAL / 007'),
     'mass-effect': 'MASS EFFECT / N7',
     gta: 'GTA VI / VICE CITY'
-  };
+  }[theme]);
   const themeColors = {
     official: '#f2f0e9',
     'mass-effect': '#07111d',
@@ -23,13 +24,7 @@
     if (!siteHeader || !navToggle) return;
     siteHeader.classList.toggle('nav-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
-    const locale = root.lang.startsWith('kk') ? 'kk' : root.lang.startsWith('ru') ? 'ru' : 'en';
-    const menuLabels = {
-      en: { open: 'Open navigation', close: 'Close navigation' },
-      ru: { open: 'Открыть навигацию', close: 'Закрыть навигацию' },
-      kk: { open: 'Навигацияны ашу', close: 'Навигацияны жабу' }
-    };
-    navToggle.setAttribute('aria-label', menuLabels[locale][open ? 'close' : 'open']);
+    navToggle.setAttribute('aria-label', T(open ? 'navClose' : 'navOpen', open ? 'Close navigation' : 'Open navigation'));
   }
 
   navToggle?.addEventListener('click', () => {
@@ -81,7 +76,7 @@
     });
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) themeMeta.content = themeColors[theme];
-    if (portraitLabel) portraitLabel.textContent = themeLabels[theme];
+    if (portraitLabel) portraitLabel.textContent = themeLabel(theme);
     document.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme } }));
   }
 
@@ -164,6 +159,12 @@
     if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateProgress);
   }, { passive: true });
   updateProgress();
+
+  // Re-render text that this script builds whenever the visitor switches language.
+  document.addEventListener('portfolio:languagechange', () => {
+    if (portraitLabel) portraitLabel.textContent = themeLabel(root.dataset.theme);
+    if (navToggle) setNavigationOpen(navToggle.getAttribute('aria-expanded') === 'true');
+  });
 
   document.querySelectorAll('[data-current-year]').forEach((node) => {
     node.textContent = String(new Date().getFullYear());

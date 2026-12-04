@@ -1,7 +1,32 @@
 {
-"A Mass Effect-themed portrait preview showing the N7 character treatment and tactical interface.":["N7 кейіпкерінің бейнесі мен тактикалық интерфейсті көрсететін Mass Effect тақырыбындағы портрет алдын ала көрінісі.","Предпросмотр портрета в стиле Mass Effect с образом персонажа N7 и тактическим интерфейсом.","Mass Effect 风格肖像预览，展示 N7 人物形象和战术界面。","N7キャラクターの表現と戦術的なUIを示すMass Effect風ポートレートのプレビューです。"],
-"A GTA VI / Vice City scene preview with neon storefronts, palm trees and a bright sports-car composition.":["Неон дүкен маңдайшалары, пальмалар және жарқын спорт көлігі бар GTA VI / Vice City көрінісінің алдын ала нұсқасы.","Предпросмотр сцены GTA VI / Vice City с неоновыми витринами, пальмами и ярким спортивным автомобилем.","GTA VI / Vice City 场景预览，包含霓虹店面、棕榈树和醒目的跑车构图。","ネオンの店舗、ヤシの木、鮮やかなスポーツカーを配したGTA VI / Vice Cityシーンのプレビューです。"],
-"An Official / James Bond visual preview featuring the gold wordmark, silhouette and dark cinematic backdrop.":["Алтын сөзтаңбасы, сұлбасы және күңгірт кинематографиялық фоны бар Official / James Bond визуалды алдын ала көрінісі.","Предпросмотр визуального стиля Official / James Bond с золотым логотипом, силуэтом и тёмным кинематографичным фоном.","Official / James Bond 视觉预览，包含金色字标、人物剪影和暗色电影感背景。","ゴールドのワードマーク、シルエット、暗いシネマティック背景を備えたOfficial / James Bondビジュアルのプレビューです。"],
-"A screenshot of waveform behavior for the music visualizer.":["Музыкалық визуализатор толқынының әрекетін көрсететін скриншот.","Скриншот поведения волны музыкального визуализатора.","音乐可视化器波形效果的截图。","ミュージックビジュアライザーの波形の動作を示すスクリーンショットです。"],
-"A prompt screenshot with further feature requests and reference links.":["Қосымша функция сұраулары мен анықтамалық сілтемелері бар сұрау скриншоты.","Скриншот запроса с дополнительными требованиями к функциям и ссылками на материалы.","包含更多功能需求和参考链接的提示词截图。","追加機能の要望と参考リンクを含むプロンプトのスクリーンショットです。"]
+  "A Mass Effect-themed portrait preview showing the N7 character treatment and tactical interface.": [
+    "N7 кейіпкерінің бейнесі мен тактикалық интерфейсті көрсететін Mass Effect тақырыбындағы портрет алдын ала көрінісі.",
+    "Предпросмотр портрета в стиле Mass Effect с образом персонажа N7 и тактическим интерфейсом.",
+    "Mass Effect 风格肖像预览，展示 N7 人物形象和战术界面。",
+    "N7キャラクターの表現と戦術的なUIを示すMass Effect風ポートレートのプレビューです。"
+  ],
+  "A GTA VI / Vice City scene preview with neon storefronts, palm trees and a bright sports-car composition.": [
+    "Неон дүкен маңдайшалары, пальмалар және жарқын спорт көлігі бар GTA VI / Vice City көрінісінің алдын ала нұсқасы.",
+    "Предпросмотр сцены GTA VI / Vice City с неоновыми витринами, пальмами и ярким спортивным автомобилем.",
+    "GTA VI / Vice City 场景预览，包含霓虹店面、棕榈树和醒目的跑车构图。",
+    "ネオンの店舗、ヤシの木、鮮やかなスポーツカーを配したGTA VI / Vice Cityシーンのプレビューです。"
+  ],
+  "An Official / James Bond visual preview featuring the gold wordmark, silhouette and dark cinematic backdrop.": [
+    "Алтын сөзтаңбасы, сұлбасы және күңгірт кинематографиялық фоны бар Official / James Bond визуалды алдын ала көрінісі.",
+    "Предпросмотр визуального стиля Official / James Bond с золотым логотипом, силуэтом и тёмным кинематографичным фоном.",
+    "Official / James Bond 视觉预览，包含金色字标、人物剪影和暗色电影感背景。",
+    "ゴールドのワードマーク、シルエット、暗いシネマティック背景を備えたOfficial / James Bondビジュアルのプレビューです。"
+  ],
+  "A screenshot of waveform behavior for the music visualizer.": [
+    "Музыкалық визуализатор толқынының әрекетін көрсететін скриншот.",
+    "Скриншот поведения волны музыкального визуализатора.",
+    "音乐可视化器波形效果的截图。",
+    "ミュージックビジュアライザーの波形の動作を示すスクリーンショットです。"
+  ],
+  "A prompt screenshot with further feature requests and reference links.": [
+    "Қосымша функция сұраулары мен анықтамалық сілтемелері бар сұрау скриншоты.",
+    "Скриншот запроса с дополнительными требованиями к функциям и ссылками на материалы.",
+    "包含更多功能需求和参考链接的提示词截图。",
+    "追加機能の要望と参考リンクを含むプロンプトのスクリーンショットです。"
+  ]
 }

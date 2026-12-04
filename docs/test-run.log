@@ -1,3 +1,10 @@
+test_content_entries_have_four_non_empty_translations (test_runtime_i18n.RuntimeLocalizationTests.test_content_entries_have_four_non_empty_translations) ... ok
+test_every_page_loads_ui_extra_before_site_script (test_runtime_i18n.RuntimeLocalizationTests.test_every_page_loads_ui_extra_before_site_script) ... ok
+test_game_brand_artist_and_hackathon_names_remain_original (test_runtime_i18n.RuntimeLocalizationTests.test_game_brand_artist_and_hackathon_names_remain_original) ... ok
+test_i18n_reads_array_entries_by_position (test_runtime_i18n.RuntimeLocalizationTests.test_i18n_reads_array_entries_by_position) ... ok
+test_no_mixed_script_words_in_translations (test_runtime_i18n.RuntimeLocalizationTests.test_no_mixed_script_words_in_translations) ... ok
+test_switching_language_changes_visible_text_in_browser (test_runtime_i18n.RuntimeLocalizationTests.test_switching_language_changes_visible_text_in_browser) ... skipped 'Chromium is not available'
+test_ui_extra_defines_all_five_languages (test_runtime_i18n.RuntimeLocalizationTests.test_ui_extra_defines_all_five_languages) ... ok
 test_all_content_dictionary_elements_have_valid_keys (test_site.PortfolioChecks.test_all_content_dictionary_elements_have_valid_keys) ... ok
 test_all_interest_pages_have_return_navigation (test_site.PortfolioChecks.test_all_interest_pages_have_return_navigation) ... ok
 test_all_local_html_links_resolve (test_site.PortfolioChecks.test_all_local_html_links_resolve) ... ok
@@ -33,18 +40,6 @@ test_theme_default_and_motion_accessibility (test_site.PortfolioChecks.test_them
 test_theme_portraits_are_exclusive_and_local (test_site.PortfolioChecks.test_theme_portraits_are_exclusive_and_local) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 1.838s
+Ran 40 tests in 3.050s
 
-OK
-
-JavaScript syntax checks (5 December 2026):
-PASS node --check assets/js/artist.js
-PASS node --check assets/js/content-i18n.js
-PASS node --check assets/js/evidence.js
-PASS node --check assets/js/i18n.js
-PASS node --check assets/js/intro.js
-PASS node --check assets/js/music.js
-PASS node --check assets/js/site.js
-PASS node --check assets/js/terminal.js
-
-Browser validation: NOT RUN for this full copy update. The current expanded five-language text and latest selector gutter need visual confirmation in a normal browser at 360px, 375px, 768px and desktop widths.
+OK (skipped=1)

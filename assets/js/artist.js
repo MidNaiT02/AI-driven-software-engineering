@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const T = (key, fallback, vars) => (window.PortfolioI18N ? window.PortfolioI18N.t(key, vars) : (fallback || key).replace(/\{(\w+)\}/g, (m, n) => (vars && vars[n] !== undefined ? vars[n] : m)));
+
   // Artist portraits are loaded from Deezer's public artist catalogue using
   // JSONP because the public API does not expose browser CORS headers.
   // The page keeps its themed artwork as a graceful fallback if unavailable.
@@ -57,12 +59,12 @@
     if (!image) {
       image = document.createElement('img');
       image.className = 'artist-photo';
-      image.alt = `${node.dataset.artistImageQuery || 'Artist'} artist photograph`;
+      image.alt = T('artistPhotoAlt', '{name} artist photograph', { name: node.dataset.artistImageQuery || 'Artist' });
       image.loading = 'lazy';
       node.prepend(image);
     }
     image.src = result.image;
-    image.alt = `${node.dataset.artistImageQuery || 'Artist'} artist photograph`;
+    image.alt = T('artistPhotoAlt', '{name} artist photograph', { name: node.dataset.artistImageQuery || 'Artist' });
     image.addEventListener('error', () => {
       image.hidden = true;
       node.classList.add('artist-photo-unavailable');
@@ -75,7 +77,8 @@
       creditLink.href = result.link;
       creditLink.target = '_blank';
       creditLink.rel = 'noopener noreferrer';
-      creditLink.textContent = 'PHOTO / DEEZER ↗';
+      creditLink.textContent = T('artistPhotoCreditShort', 'PHOTO / DEEZER ↗');
+      creditLink.setAttribute('data-credit', 'short');
       tileCredit.replaceWith(creditLink);
     }
     if (!isTile) {
@@ -84,7 +87,7 @@
       label.href = result.link;
       label.target = '_blank';
       label.rel = 'noopener noreferrer';
-      label.textContent = 'ARTIST PHOTO / DEEZER ↗';
+      label.textContent = T('artistPhotoCredit', 'ARTIST PHOTO / DEEZER ↗');
       node.appendChild(label);
     }
   }
@@ -107,7 +110,8 @@
     const heading = document.querySelector('.artist-detail-hero .detail-copy h1');
     const artistName = heading ? heading.textContent.trim() : 'artist';
     const iframe = document.createElement('iframe');
-    iframe.title = `Spotify — ${artistName}`;
+    iframe.title = T('spotifyArtistTitle', 'Spotify — {name}', { name: artistName });
+    iframe.setAttribute('data-artist-name', artistName);
     iframe.src = `https://open.spotify.com/embed/artist/${id}?utm_source=generator&theme=0`;
     iframe.width = '100%';
     iframe.height = '352';
@@ -117,6 +121,17 @@
     iframe.setAttribute('allowfullscreen', '');
     mount.replaceChildren(iframe);
   }
+
+  // Keep dynamically created labels in the active language after a language switch.
+  document.addEventListener('portfolio:languagechange', () => {
+    document.querySelectorAll('.artist-photo-source').forEach((node) => { node.textContent = T('artistPhotoCredit', 'ARTIST PHOTO / DEEZER ↗'); });
+    document.querySelectorAll('.artist-photo-credit[data-credit="short"]').forEach((node) => { node.textContent = T('artistPhotoCreditShort', 'PHOTO / DEEZER ↗'); });
+    photoNodes.forEach((node) => {
+      const image = node.classList.contains('artist-tile-photo') ? node : node.querySelector('img.artist-photo');
+      if (image && image.getAttribute('src')) image.alt = T('artistPhotoAlt', '{name} artist photograph', { name: node.dataset.artistImageQuery || 'Artist' });
+    });
+    document.querySelectorAll('iframe[data-artist-name]').forEach((frame) => { frame.title = T('spotifyArtistTitle', 'Spotify — {name}', { name: frame.getAttribute('data-artist-name') }); });
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountArtistPlayer, { once: true });
