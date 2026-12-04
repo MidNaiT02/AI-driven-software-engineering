@@ -1,5 +1,16 @@
 # Agile Backlog and Iterations
 
+## Teacher Supervision Checkpoints
+
+### Checkpoint 1 (Mid-Project)
+- **Teacher Feedback:** "Ensure the language switcher does not break the layout on mobile devices, especially with longer Russian/Kazakh words."
+- **Action Taken:** Added a CSS flex-wrap to the `.header-controls` class and tested at 375px width. Added test case `mobile_nav_wraps_correctly`.
+
+### Checkpoint 2 (Final Review)
+- **Teacher Feedback:** "The UML diagrams are good, but ensure the privacy policy is clear on the evidence page."
+- **Action Taken:** Added a visible "Privacy & Permissions" note in the `evidence.html` footer and updated the `CONTENT_PRIVACY_ASSET_REGISTER.md` to confirm all personal identifiers (address, phone, grades) were removed.
+
+
 ## Iteration 1 — Requirements to core version
 - [x] Requirements baseline and initial scope documented.
 - [x] Main portfolio pages and category indexes.
