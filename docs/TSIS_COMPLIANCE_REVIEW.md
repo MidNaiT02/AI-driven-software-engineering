@@ -1,69 +1,55 @@
-# TSIS #01 Compliance Review — Website Build
+# TSIS #01 Compliance Review — Portfolio Update
 
-**Review date:** 1 December 2026.  
-**Review basis:** `Lesson 14 - Software Engineering - TSIS 01.pdf` (54 pages). The assessment contains eight tasks and requires a documented workflow from requirements through launch. This review distinguishes code that is included from evidence that must come from the student, instructor, peer tester or public host.
+**Review date:** 4 December 2026
+**Source checklist:** `Lesson 14 - Software Engineering - TSIS 01 (1)(1).pdf` (54 pages). This review is based on the uploaded assignment, current portfolio ZIP, screenshot archive and supplied conversation-export archive. It separates source/static verification from student, peer, instructor and deployed-site evidence.
 
 ## Summary
 
-The website contains 43 HTML pages and the project now includes a requirements baseline, user stories, two planned iterations, privacy/asset register, editable UML source, test traceability, AI workflow log, deployment checklist and a reflection draft. Static local tests are passing. This is a strong development baseline, but it is **not yet a complete TSIS submission** because external evidence, complete human-reviewed translations, peer testing and live deployment are still outstanding.
+The portfolio source currently contains **43 HTML pages**, three themes (Official, Mass Effect, GTA VI), and EN/KK/RU language controls. The Evidence page now presents **54 screenshots** across its two galleries, with distinct captions, category filters and a keyboard-accessible lightbox. The homepage includes team entries for Nazgul (Nazarbayev University) and Yenlik (National Medical University named after Toregeldy Sharmanov). The intro defect/correction and theme-specific iteration records remain available.
 
-## Latest correction and evidence update (1 December 2026)
-
-- The first cinematic intro implementation was reported as not working. The intro script was revised to initialize immediately at the end of the home page, restart CSS animations reliably, dismiss after a bounded duration, support Skip and Escape, respect reduced-motion preferences, restore inert page regions, and provide a footer **Replay intro** control. This is a code-level correction; browser verification still must be performed on the student's own browser and deployed URL.
-- The user-supplied screenshot archive was added to `evidence.html` as a chronological gallery (27 screenshots, 1 December 2026). Captions identify each image as a planning, prompt, design or preview record. The page explicitly warns that screenshots do not independently prove deployed functionality.
-- A TSIS #01 criteria matrix is now displayed on the Evidence page and linked to the project review. The matrix retains **Partial/Pending** statuses where student or instructor evidence is still required; it does not claim submission completion.
+**Current automated result (4 December 2026):** 27 Python tests passed; all 7 JavaScript files passed `node --check`. A Chromium DOM harness also checked the main pages at 375px, the homepage at 1440px, the three homepage themes, the mobile menu, a Kazakh language change, Evidence filtering/lightbox interactions and the Galaxy Map marker. The harness used the project's markup, styles and scripts in an embedded DOM context rather than a normal hosted origin. This is not a complete TSIS pass: normal-origin/cross-browser testing, peer testing, instructor checkpoints, InfinityFree HTTPS deployment and final submission files remain outstanding.
 
 ## Eight assessed tasks
 
-| TSIS task | Required evidence | Current website / project evidence | Status |
+| TSIS task | Requirement (brief pages 17–35) | Current evidence | Status |
 |---|---|---|---|
-| T1 Requirements baseline and Agile plan | Audience, scope, risks, at least 8 FR, 6 NFR, 6 user stories with Given/When/Then, prioritized backlog, two iterations, checkpoint changes | `docs/REQUIREMENTS.md` contains 14 FR, 8 NFR and 8 user stories; `docs/AGILE_BACKLOG.md` describes two iterations. Teacher checkpoint feedback has not been recorded. | **Partial — documentation drafted; checkpoints pending** |
-| T2 Content, privacy and ethics | Content inventory / sources / owner, public-private classification, consent, privacy and copyright risks | `docs/CONTENT_PRIVACY_ASSET_REGISTER.md` and `privacy.html`; group photo includes identifiable people and requires consent; poster and school image licences remain to be checked. | **Partial — register exists; permissions pending** |
-| T3 Software design and UML | Sitemap, desktop/mobile wireframes, editable use-case or sequence diagram and component/class diagram, architecture, at least two trade-offs | `docs/SITE_MAP_AND_WIREFRAMES.md`, `docs/ARCHITECTURE.md`, `docs/uml/*.puml` and `.mmd`. Student should confirm diagrams match final source modules. | **Implemented draft — review against source before submission** |
-| T4 Vibe-coded implementation | Exact initial prompt and first usable output, semantic code, repository, README, AGENTS, inspect dependencies/placeholders | 42-page static HTML/CSS/Vanilla JS site; `README.md`, `AGENTS.md`, source repo reference and generated `docs/AI_WORKFLOW_LOG.md`. Exact first prompt/output capture is still required. | **Partial — source exists; original prompt evidence pending** |
-| T5 Three-language and accessible experience | Complete Kazakh, Russian and English content, controls, validation, metadata, page language, consistent switching, human translation review | Language selector and preference persistence exist on all pages; navigation and key interface copy are translated; detail summaries have EN/RU/KK text. Some long body copy, utility content and metadata still need full translation and human review. | **Partial — language framework present; translation completion pending** |
-| T6 Testing, security and quality | Traceability, at least 12 executed tests, peer test, defects and corrections, security/dependability | `tests/test_site.py` now has 19 local automated checks; all 19 pass in the current build. A real Chromium interaction test was attempted but the execution environment blocked browser navigation (`ERR_BLOCKED_BY_ADMINISTRATOR`), so browser-level and deployed-site verification remain outstanding. A Playwright browser run could not start because the browser was blocked by the environment; peer testing, cross-browser/manual accessibility and live URL checks remain outstanding. | **Partial — 15 local checks pass; manual/peer/browser evidence pending** |
-| T7 AI workflow and agentic review | At least 6 exact prompt/response exchanges and evaluation; tool/model names; 3 accepted, 1 corrected, 1 rejected recommendation with proof | `docs/AI_WORKFLOW_LOG.md` and `docs/AI_PROMPT_LOG_TEMPLATE.md` summarise workflow decisions. Exact full chat prompts/responses and evidence must be exported or captured by the student. | **Partial — summary log exists; full evidence pending** |
-| T8 Deployment and launch | InfinityFree free subdomain, HTTPS, live tests, release commit, screenshots and 400–600 word reflection | `docs/DEPLOYMENT_CHECKLIST.md`, `04_Demo.txt`, and `docs/REFLECTION_DRAFT.md` prepared. No deployment was performed in this build. | **Not complete — deploy and record real launch evidence** |
+| T1 Requirements baseline and Agile plan | Audience, scope, risks/exclusions, ≥8 FR, ≥6 NFR, ≥6 Given/When/Then stories, prioritized backlog, ≥2 iterations, checkpoint changes | `docs/REQUIREMENTS.md` has 14 FR, 8 NFR and 8 stories; `docs/AGILE_BACKLOG.md` has two iterations. Teacher checkpoint feedback is not recorded. | **Partial** — baseline documented; checkpoint records pending |
+| T2 Content, privacy and ethics | Three-language content inventory, source/owner for assets, public/private/omitted classification, consent and risk assessment, safe contact | `docs/CONTENT_INVENTORY.md`, `docs/CONTENT_PRIVACY_ASSET_REGISTER.md`, `privacy.html`; photo and external-media permission checks remain. | **Partial** — documentation present; consent/licensing confirmation pending |
+| T3 Software design and UML | Sitemap, desktop/mobile wireframes, editable use-case/sequence and component/class diagram, architecture and trade-offs | `docs/SITE_MAP_AND_WIREFRAMES.md`, `docs/ARCHITECTURE.md`, editable `.mmd`/`.puml` in `docs/uml/`. Must be reconciled with final source. | **Draft present** — student design review pending |
+| T4 Vibe-coded implementation | Exact initial prompt/output, semantic code, meaningful repository commits, README, AGENTS, dependency/placeholder/secret review | 43-page static HTML/CSS/JS site; `README.md`, `AGENTS.md`, AI workflow notes. Peer-feedback fixes cover the shared responsive navigation/footer, intro progress display, theme-specific portraits and labels, poster assets, Evidence filters/lightbox and team details. Intro defect and correction are documented in `docs/INTRO_ISSUE_AND_FIX.md` and `docs/INTRO_THEME_SPECIFIC_UPDATE_EVIDENCE.md`. | **Partial** — intro source is documented and regression-tested; exact initial prompt/output and final repo review pending |
+| T5 Five-language/accessibility | Complete EN/KK/RU/ZH/JA essential content, metadata and validation, language switch from every page, UTF-8, human review | Language controls and shared interface/detail copy are implemented in EN/KK/RU/ZH/JA; automated coverage checks pass. Native-speaker review, content completeness for static metadata, and manual keyboard/contrast review are not certified. | **Partial** — framework present; complete human review pending |
+| T6 Testing/security/quality | Traceability, ≥12 executed tests, peer test, defects/corrections, HTTPS, validation, graceful failure | `tests/test_site.py`: 27 automated checks passed; all 7 JavaScript files passed syntax checks; `docs/TEST_TRACEABILITY.md` includes responsive/theme and 54-card Evidence checks. Chromium DOM harness passed the selected 375px/1440px and interaction checks; it is not a normal-origin or cross-browser validation. Peer testing, full viewport sweep, Lighthouse, deployment and hosted checks remain pending. | **Partial** — automated local checks passed; manual/deployed evidence pending |
+| T7 AI workflow & agentic review | ≥6 complete prompt/response exchanges with evaluation; tool/model names; 3 accepted, 1 corrected, 1 rejected review suggestion | `docs/AI_WORKFLOW_LOG.md`, `docs/AI_EVIDENCE_SOURCE_INDEX.md`, uploaded conversation PDFs, including the full-screen three-theme intro prompt in `Awaiting task (Part 3 of 3).pdf`. The logs summarize; they do not replace exact full exchanges. Review decisions need linked evidence and student evaluation. | **Partial** — source material available; final curated `03_AI_Evidence.pdf` pending |
+| T8 Deployment and launch | InfinityFree free subdomain + HTTPS, live checks, final commit/release, screenshots, 400–600 word reflection | `docs/DEPLOYMENT_CHECKLIST.md`, `docs/04_Demo_TEMPLATE.txt`, `docs/REFLECTION_DRAFT.md`. No deployment was performed in this update. | **Not complete** — deploy and capture real launch evidence |
 
-## Required website content check
+## Required content and technical checks
 
-| Requirement | Location | Status |
+- Home introduction and language selector: present.
+- Education, selected learning, achievements, hobbies, project and future direction: present; verify all personal claims and wording.
+- Contact and privacy: present; confirm that the public email is intended to be published.
+- Accessibility: skip links, semantic landmarks, alt text and reduced-motion styles are present; manual WCAG and keyboard/screen-reader review is still required.
+- Content inventory: 3 games, 5 anime, 6 movie/TV items, 3 books, 8 artist pages and 3 playlist pages. The 5 Anime and 6 Movies & TV poster cards now use local original SVG artwork; external artwork elsewhere may still require network access. All local HTML links and assets are checked by the test suite.
+- Evidence gallery: 54 screenshots across both groups, all with distinct titles/descriptions and shared category filtering/lightbox behavior.
+- Intro correction and theme update: `index.html?intro=1` bypasses the once-per-session flag for repeatable review. Normal visitors still see it once per session. Reduced-motion visitors receive a static intro. Mass Effect uses a cyan terminal/grid and RGB glitch; Official uses editorial serif/gold; GTA uses Vice City neon/synthwave. The inline Chromium harness checked theme portraits and responsive layout, but a normal-origin screenshot/video of the full intro animation is still needed.
+
+## Submission package required by TSIS (brief pages 43–45)
+
+| Required item | Current project artifact | Remaining action |
 |---|---|---|
-| Home and language selector | `index.html` | Present; content translation review pending |
-| KBTU, major and previous high schools | Home and `education.html` | Present; verify wording/dates with student |
-| Completed subjects or selected learning portfolio | `learning.html` | Selected learning areas present; exact completed subjects should be confirmed against actual coursework |
-| Hobbies, achievements and extracurriculars | Category indexes and individual pages; Smart City Kyzylorda Hackathon | Present; obtain group-photo consent |
-| Projects / evidence of skills | `hotel-booking.html`, `skills.html`, `evidence.html` | Portfolio screenshots and AI-assisted design snapshots are now included in `evidence.html`; add real hotel-app screenshots from the running application |
-| Future plans | Home | Present as future goal, not current employment claim |
-| Contact and privacy | Footer, `privacy.html` | Present; confirm public email is desired |
-| Accessible navigation / titles / alt / responsive layout | All pages | Structural checks pass; manual WCAG / device checks pending |
+| `01_Report.pdf` | Draft source documents in `docs/` | Assemble final report with requirements, backlog, ethics, design, traceability, test/launch evidence and reflection |
+| `02_Source` / repository link | Source ZIP and Git repository | Confirm exact repository URL, branch and final commit; include README, AGENTS, diagram source and licenses |
+| `03_AI_Evidence.pdf` | Original conversation exports in user-supplied `Downloads.rar`; `docs/AI_WORKFLOW_LOG.md`; `docs/AI_EVIDENCE_SOURCE_INDEX.md` | Create a curated PDF containing ≥6 complete exact exchanges, evaluation and the required agent-review decisions |
+| `04_Demo.txt` | `docs/04_Demo_TEMPLATE.txt` | Fill with real HTTPS URL, final commit, any demo credentials only if needed, and known limitations; do not include personal account passwords |
+| `05_presentation.pptx` | `docs/05_PRESENTATION_OUTLINE.md` | Create and open-check actual PPTX; cover history, features, challenges and report summary |
 
-## Site content inventory
+## Release blockers / next verification
 
-- 3 game detail pages: Need for Speed: Most Wanted, Mass Effect, Resident Evil.
-- 4 anime detail pages: Your Name, I Want to Eat Your Pancreas, Attack on Titan, Your Lie in April.
-- 6 film / television detail pages: Interstellar, Arrival, Harry Potter (Films), Game of Thrones, A Knight of the Seven Kingdoms, Better Call Saul.
-- 3 book detail pages: The Master and Margarita, Fire & Blood, Harry Potter (Books).
-- 8 artist detail pages and 3 theme-specific Spotify playlist pages.
-- 8 additional pages: Hotel Booking case study, Galaxy Map, Terminal, Education, Skills, Learning, CV and Privacy.
+1. Test the intro in a normal browser using `index.html?intro=1`; check Skip, Escape, Replay, session behavior and reduced-motion.
+2. Run the site at desktop and mobile widths and perform manual testing with at least one other person. Record tester, date, defects and corrections.
+3. Complete human review of all essential EN/KK/RU copy and page metadata.
+4. Confirm consent and licenses for group photos, school images and external artwork.
+5. Deploy to a free InfinityFree subdomain over HTTPS; test the actual public URL and assets.
+6. Record final commit identifier, release date, deployment screenshots and limitations.
+7. Complete the 400–600 word reflection and assemble all five submission items.
 
-## Definition of done / release blockers
-
-1. Complete and human-review EN / KK / RU content on every essential page. Verify declared `lang` values and Cyrillic/Kazakh characters on the deployed site.
-2. Obtain permission for the group photo and verify media/school image reuse terms. A public image URL is not a licence.
-3. Perform manual testing with at least one other person and record feedback, defects and corrections.
-4. Test keyboard access, screen-reader labels, colour contrast and reduced-motion behaviour on actual desktop and mobile browsers.
-5. Deploy to an InfinityFree free subdomain using HTTPS; test the public URL and record final commit hash, date and screenshots.
-6. Attach the complete exact AI chat evidence and the 400–600 word final reflection.
-7. Prepare the five exact submission items: `01_Report.pdf`, `02_Source` / repository link, `03_AI_Evidence.pdf`, `04_Demo.txt`, `05_presentation.pptx`. The templates in this ZIP do not replace the evidence PDFs or final presentation.
-
-**TSIS deadline shown in the brief:** December 6, 2026, 23:59:59. Confirm no later course announcement has changed this date.
-
-
-## Intro and evidence update (December 1, 2026)
-
-- The homepage intro previously used a session-storage flag, so once dismissed it would not appear again in that tab. It also removed itself immediately when `prefers-reduced-motion: reduce` was enabled. The updated `assets/js/intro.js` shows the intro on homepage load, provides a Skip button and Escape key, and displays a static, accessible version for reduced-motion users.
-- `evidence.html` contains the 27 screenshots supplied in `portfolio screenshots.rar`, converted to optimized WebP images. It groups visual/theme previews and development/prompt snapshots and links to the underlying image files.
-- These screenshots are supplementary process evidence. They are not claimed as proof of a live deployment, completed peer test, or the full exact AI prompt/response transcript required by T7/T8.
-- Static review against the TSIS PDF: the intro contributes to the required home-page introduction and the evidence archive contributes to project/process documentation. Remaining release blockers are still full exact AI exchanges, peer/manual test records, fully reviewed translations, permissions, and a verified InfinityFree HTTPS launch.
+**TSIS deadline shown in the uploaded brief:** December 6, 2026, 23:59:59. Verify whether the instructor has announced any change.

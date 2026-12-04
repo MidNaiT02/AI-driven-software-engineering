@@ -21,3 +21,22 @@ Known tools in this iteration: ChatGPT (model shown as GPT-6) for planning/code 
 
 ## Required evidence still to attach
 Original exact prompts and full AI responses, model/tool names when visible, timestamps, code diffs, screenshots of checks and the student's evaluation.
+
+
+## Exchange 8 — Intro defect report and evidence update (1 December 2026)
+
+- **User report:** “intro is not working, include into evidence, then check again with TSIS 01”. The report is retained in the uploaded conversation export / current conversation.
+- **Inspection:** reviewed `assets/js/intro.js`, the home page intro markup and the reduced-motion CSS. The `sessionStorage` once-per-session behavior could make a repeat visit look like the intro was broken; the reduced-motion startup branch hid the intro instead of displaying its static version.
+- **Output used:** added `?intro=1` as a repeatable review override, retained once-per-session behavior for normal visitors, and let reduced-motion users see a static intro. Added an Evidence-page defect record and `docs/INTRO_ISSUE_AND_FIX.md`.
+- **Verification:** added source-level regression checks for the override, reduced-motion behavior, evidence link and EN/RU/KK copy. Automated test count increased from 19 to 21; results are in `docs/test-run.log`.
+- **Limitations:** headless Chromium screenshot capture could not be completed in this environment. The source archive has no genuine screenshot of the intro running. Do not mark browser visual testing or live deployment as passed until the student tests `index.html?intro=1` locally and on the HTTPS deployment.
+- **Student evaluation:** the change addresses a reproducible code-path concern and improves reviewability. It is not proof that the intro works on every browser or that the public site is deployed.
+
+
+## Exchange 9 — Theme-specific intro and evidence review (1 December 2026)
+
+- **Source prompt:** DeepSeek export `Awaiting task (Part 3 of 3).pdf` (timestamped 16:52:17): request for a full-screen intro unique to each of the three themes while preserving the TikTok-reference dynamics. The source specifies Mass Effect terminal/RGB glitch, Official cinematic/editorial, GTA VI/Vice City synthwave, progress, Skip and reduced-motion handling.
+- **Output used:** theme-specific intro styles and controls in the portfolio source; evidence entry at `evidence.html#intro-theme-specific-record`; detailed implementation mapping in `docs/INTRO_THEME_SPECIFIC_UPDATE_EVIDENCE.md`.
+- **Evaluation:** the three visual branches are implemented and the new source-level test checks the theme branches, progress controls, evidence link and EN/RU/KK strings. The intro remains once per session, has a `?intro=1` review override and static reduced-motion mode.
+- **Verification:** 22 automated tests pass after this evidence update. Live browser screenshots, peer test and deployed HTTPS behavior remain unverified.
+- **Evidence handling:** include the original full DeepSeek prompt/response pages from Part 3 in the private `03_AI_Evidence.pdf`; this summary does not count as a complete exchange by itself.

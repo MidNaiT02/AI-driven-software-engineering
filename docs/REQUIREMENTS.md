@@ -29,7 +29,7 @@ Static, multi-page HTML/CSS/Vanilla JavaScript portfolio with category indexes, 
 | FR-06 | Theme selection | Visitor can select Official, Mass Effect or GTA VI; choice persists between pages/reloads. |
 | FR-07 | Theme-specific assets | Home loads only the portrait corresponding to the selected theme. |
 | FR-08 | Music playback | Music pages embed the user-supplied Spotify playlists and respond to playback state when API allows. |
-| FR-09 | Language switching | Visitor can choose English, Kazakh or Russian on every page; language preference persists. |
+| FR-09 | Language switching | Visitor can choose English, Kazakh, Russian, Simplified Chinese or Japanese on every page; language preference persists. |
 | FR-10 | Galaxy Map | A visual navigation page links to primary sections and tools. |
 | FR-11 | Safe terminal | Terminal accepts only an explicit allow-list of navigation commands; no eval or shell execution. |
 | FR-12 | CV / contact / privacy | Visitor can print the CV, use a public email link and review privacy/asset notes. |

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900" role="img" aria-label="LISTEN FIRST abstract poster artwork">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111c2b"/><stop offset="1" stop-color="#667b88"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#e1e6dc" stop-opacity=".72"/><stop offset="1" stop-color="#e1e6dc" stop-opacity="0"/></radialGradient>
+ <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070c" stop-opacity="0"/><stop offset="1" stop-color="#05070c" stop-opacity=".78"/></linearGradient>
+ <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#e1e6dc" stroke-opacity=".16" stroke-width="1"/></pattern>
+ <filter id="blur"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<rect width="600" height="900" fill="url(#grid)" opacity=".48"/>
+<circle cx="420" cy="270" r="220" fill="url(#glow)" filter="url(#blur)"/>
+
+<ellipse cx="320" cy="410" rx="205" ry="95" fill="#0a111a" stroke="#e1e6dc" stroke-width="5" opacity=".92"/>
+<ellipse cx="320" cy="410" rx="255" ry="130" fill="none" stroke="#9eb3c0" stroke-width="3" opacity=".75"/>
+<ellipse cx="320" cy="410" rx="300" ry="165" fill="none" stroke="#e1e6dc" stroke-width="1.5" opacity=".45"/>
+<g fill="none" stroke="#e1e6dc" stroke-width="5" opacity=".65"><circle cx="175" cy="240" r="24"/><path d="M150 240h50 M175 215v50 M430 245q40 -40 80 0t-0 50 M90 590q45 -60 90 0t90 0"/></g>
+<path d="M0 680Q150 600 300 680T600 670V900H0Z" fill="#0a131e" opacity=".85"/>
+
+<rect width="600" height="900" fill="url(#shade)"/>
+<rect x="28" y="28" width="544" height="844" fill="none" stroke="#e1e6dc" stroke-opacity=".45" stroke-width="2"/>
+<path d="M28 95H170 M430 805H572" stroke="#9eb3c0" stroke-width="3"/>
+<text x="48" y="74" fill="#e1e6dc" font-family="Arial,sans-serif" font-size="17" letter-spacing="6">LISTEN FIRST</text>
+<text x="48" y="835" fill="#e1e6dc" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">LANGUAGE · TIME · PERCEPTION</text>
+</svg>

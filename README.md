@@ -168,9 +168,29 @@ Image: https://schools.nis.edu.kz/storage/news/01M1P2JTHYJCBEH15NJF4QM60C.webp
 
 ## TSIS #01 documentation
 
-See `docs/` for requirements, user stories, backlog iterations, sitemap/wireframes, architecture, UML source, content/privacy/asset register, AI-workflow log, test traceability, deployment checklist and reflection draft. `AGENTS.md` documents project conventions and local commands.
+See `docs/` for requirements, user stories, backlog iterations, sitemap/wireframes, architecture, UML source, content/privacy/asset register, AI-workflow log, AI evidence source index, intro defect/correction record, test traceability, deployment checklist and reflection draft. `AGENTS.md` documents project conventions and local commands.
 
 **Submission evidence is not yet complete:** teacher checkpoints, original full AI prompt/response captures, peer usability testing, full human-reviewed translations, media permission checks, InfinityFree HTTPS deployment and final live-site screenshots must be completed and attached by the student. Do not treat checklist placeholders as passed evidence.
+
+## Portfolio review fixes (4 December 2026)
+
+The recent peer-review fixes are included in this source package:
+
+- Standardized the primary navigation across the site and added a compact mobile menu; adjusted the shared header controls and footer wrapping for narrow screens.
+- Corrected the intro logo/progress presentation so the percentage appears once.
+- Made the homepage hero portrait and dossier labels respond to the selected Official, Mass Effect or GTA theme, and improved GTA theme contrast.
+- Added EN/RU/KK/ZH/JA strings for the reviewed calls to action, navigation, team details, Evidence controls and related interface labels. A human review of every page's translation is still required.
+- Replaced Anime and Movies & TV card/detail poster hotlinks with original local SVG title-card artwork; ensured television-series cards are visible. These are original interpretations, not official key art.
+- Reworked the Evidence gallery so all 54 screenshots have distinct titles/descriptions and are covered by the category filters and keyboard-accessible lightbox.
+- Added the two team entries supplied by the portfolio owner: Nazgul (Nazarbayev University) and Yenlik (National Medical University named after Toregeldy Sharmanov).
+- Reduced the Galaxy Map planet marker to the intended compact size to prevent it obscuring the hero initials.
+- Added explicit 14px right margin between the visible Language label and selector on all 43 HTML pages; the label uses a dedicated .language-label class.
+
+**Verification:** `python -m unittest discover -s tests -v` passes 29 tests; all seven JavaScript files pass `node --check`. A Chromium DOM harness checked the main pages at 375px and the homepage at 1440px, all three homepage themes, mobile navigation, a Kazakh interface change, Evidence filtering/lightbox behavior and the Galaxy Map marker. This harness embeds the local page markup/styles/scripts and is not a substitute for a normal-origin cross-browser, peer or deployed-site test. See `docs/test-run.log` and `docs/TEST_TRACEABILITY.md`.
+
+## Intro defect and evidence record
+
+The Evidence page (`evidence.html`) now records the user-reported intro issue, source-level cause, correction and verification limits. Use `index.html?intro=1` to replay the intro for review even after the session flag is set. The update keeps once-per-session behavior for normal visits and shows a static intro when reduced motion is requested. See `docs/INTRO_ISSUE_AND_FIX.md` and `docs/AI_EVIDENCE_SOURCE_INDEX.md`. A Chromium DOM harness has checked responsive layout and key interactions using the source markup/styles/scripts, but normal-origin cross-browser checks and deployed HTTPS checks are still required.
 
 ## Image and attribution notes
 
@@ -201,3 +221,12 @@ Static test coverage is documented in `docs/TEST_TRACEABILITY.md` and the latest
 - Added Cyberpunk: Edgerunners as an anime collection item and standalone detail page.
 - Added artist-photo slots to all eight music artist tiles and artist detail pages. Photos resolve at runtime through Deezer public artist search JSONP, with themed fallback artwork and source links.
 - Added a first-visit cinematic intro on the homepage with a name reveal, progress line, theme-aware palette, skip control, session-level replay behaviour and reduced-motion support. The linked TikTok could not be played by the inspection tool, so the intro is an original interpretation of a cinematic short-form opening rather than a frame-by-frame recreation.
+
+
+## Additional languages (4 December 2026)
+
+- Added Simplified Chinese (`zh-CN`) and Japanese (`ja-JP`) to the shared language selector across all 43 HTML pages.
+- Added complete translations for the 167 shared interface dictionary entries, plus localized copy and meta descriptions for the existing individual collection detail pages.
+- Language selection is saved in local storage for English, Kazakh, Russian, Simplified Chinese and Japanese.
+- Added system CJK font fallbacks and reset tight Latin heading letter-spacing for Chinese and Japanese text.
+- The localized text is a first-pass translation and should receive a native-speaker review before public submission.

@@ -1,23 +1,36 @@
 Portfolio verification log
-Date: 2026-12-01
+Date: 2026-12-04
 Project: Abilkaiyr personal portfolio
 
-Automated checks:
-- Python unittest discovery: 19 tests passed, 0 failed.
-- Node syntax check: 6 JavaScript files passed.
-- HTML page count: 43.
-- Uploaded screenshot evidence included: 27 WebP screenshots.
-- Evidence page contains 8 TSIS task rows.
-- Local link and local asset checks: passed via test_site.py.
+Automated checks performed after the peer-review fixes:
+- Python unittest discovery (`python -m unittest discover -s tests -v`): 29 tests passed, 0 failed.
+- JavaScript syntax (`node --check`): all 7 files in `assets/js/` passed.
+- HTML/source checks: 43 HTML pages checked by the test suite.
+- CSS/source checks: local stylesheets parsed and responsive/theme assertions passed.
+- Language selector spacing: the visible label uses a dedicated .language-label class with an explicit 14px right margin before the select; the regression test checks the markup and CSS on all 43 pages.
+- Local routes, assets, page navigation, team details, poster manifest paths and regression assertions passed.
+- Evidence page: 54 screenshot cards; distinct titles/descriptions; category filtering and keyboard lightbox source checks passed.
 
-Browser/deployment checks:
-- Chromium interaction test attempted, but the runtime blocked local/file navigation with ERR_BLOCKED_BY_ADMINISTRATOR.
-- Do not interpret the attempted browser check as a successful visual or interaction test.
-- Public HTTPS deployment, mobile device test, peer testing, and instructor checkpoint approval remain to be completed by the student.
+Chromium DOM harness checks (4 December 2026):
+- Main pages checked at 375px: index, games, music, anime, movies, books, Galaxy Map and Evidence; no horizontal overflow.
+- Homepage checked at 1440px; footer content width matched its container.
+- Official, Mass Effect and GTA homepage themes checked at 375px; no horizontal overflow and local theme portraits loaded.
+- Mobile menu expanded and exposed the eight shared primary links.
+- Kazakh language change updated the tested CTA and footer strings.
+- Evidence filter reduced the displayed cards as expected; lightbox opened, ArrowRight advanced the item and Escape closed it.
+- Galaxy Map planet marker measured 24×24px.
+- No JavaScript errors were observed in the harness.
 
-Key remaining TSIS items:
-- Human review of all English/Kazakh/Russian content and page metadata.
-- Confirm media rights and permissions.
-- Preserve exact initial AI prompt/output and at least 6 complete AI exchanges.
-- Record AI code-review decisions (3 accepted, 1 corrected, 1 rejected).
-- Complete real InfinityFree HTTPS deployment, live tests, final commit/release details and 400–600 word reflection.
+Verification limitation:
+- The Chromium check used page markup, local styles and scripts embedded in a DOM harness because direct local-origin navigation was blocked in this environment. It is useful interaction/layout evidence, but it is not a full normal-origin browser session, cross-browser audit, Lighthouse report or deployed-site test.
+- A manual test with at least one other person, owner confirmation of names/university wording, human review of every EN/KK/RU page, media consent/licensing checks, instructor checkpoints and InfinityFree HTTPS deployment remain outstanding.
+
+TSIS #01 remaining submission requirements:
+- Confirm the published team names and university wording with the people concerned before public release.
+- Human-review all English/Kazakh/Russian content and page metadata.
+- Confirm consent and licences for identifiable people, school images, artist portraits and media artwork.
+- Preserve at least 6 complete AI prompt/response exchanges and document review decisions.
+- Perform manual usability testing with at least one other person and record results.
+- Run a full browser and accessibility review; capture Lighthouse/performance results.
+- Deploy to a free InfinityFree HTTPS subdomain; capture live screenshots and final commit/release.
+- Complete a 400–600 word reflection and assemble all five required submission items.

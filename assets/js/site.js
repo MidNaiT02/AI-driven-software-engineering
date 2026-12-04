@@ -15,6 +15,39 @@
     gta: '#180e28'
   };
   const themeButtons = [...document.querySelectorAll('.theme-btn')];
+  const siteHeader = document.querySelector('.site-header');
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const primaryNav = document.querySelector('.primary-nav');
+
+  function setNavigationOpen(open) {
+    if (!siteHeader || !navToggle) return;
+    siteHeader.classList.toggle('nav-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    const locale = root.lang.startsWith('kk') ? 'kk' : root.lang.startsWith('ru') ? 'ru' : 'en';
+    const menuLabels = {
+      en: { open: 'Open navigation', close: 'Close navigation' },
+      ru: { open: 'Открыть навигацию', close: 'Закрыть навигацию' },
+      kk: { open: 'Навигацияны ашу', close: 'Навигацияны жабу' }
+    };
+    navToggle.setAttribute('aria-label', menuLabels[locale][open ? 'close' : 'open']);
+  }
+
+  navToggle?.addEventListener('click', () => {
+    setNavigationOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  primaryNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setNavigationOpen(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && siteHeader?.classList.contains('nav-open')) {
+      setNavigationOpen(false);
+      navToggle?.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) setNavigationOpen(false);
+  }, { passive: true });
+
   const portraitLabel = document.getElementById('portrait-theme-label');
   const themeStorageKey = 'portfolio-theme-v2';
 
@@ -37,6 +70,11 @@
     if (!allowedThemes.has(theme)) return;
     root.dataset.theme = theme;
     syncThemePortrait(theme);
+    document.querySelectorAll('[data-theme-only], [data-theme-except]').forEach((node) => {
+      const only = node.dataset.themeOnly;
+      const except = node.dataset.themeExcept;
+      node.hidden = only ? only !== theme : except === theme;
+    });
     try { window.localStorage.setItem(themeStorageKey, theme); } catch (error) { /* Keep the current-page selection. */ }
     themeButtons.forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));

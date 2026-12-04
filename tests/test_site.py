@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import re
 import unittest
 from bs4 import BeautifulSoup
 
@@ -17,6 +18,15 @@ class PortfolioChecks(unittest.TestCase):
                 self.assertIsNotNone(soup.find('main', id='main'))
                 self.assertIsNotNone(soup.select_one('a.skip-link[href="#main"]'))
 
+    def test_language_label_and_selector_have_explicit_visible_spacing(self):
+        css = (ROOT / 'assets/css/tsis-enhancements.css').read_text(encoding='utf-8')
+        self.assertRegex(css, r'\.language-control\s*>\s*\.language-label\s*\{[^}]*margin-right:\s*14px')
+        for page in self.pages:
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            with self.subTest(page=page.relative_to(ROOT)):
+                self.assertIsNotNone(soup.select_one('.language-control > .language-label[data-i18n="language"]'))
+                self.assertIsNotNone(soup.select_one('.language-control > .language-select[data-language-select]'))
+
     def test_all_pages_have_theme_and_language_controls(self):
         for page in self.pages:
             soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
@@ -27,7 +37,7 @@ class PortfolioChecks(unittest.TestCase):
                 lang = soup.select_one('[data-language-select]')
                 self.assertIsNotNone(lang)
                 values = {o.get('value') for o in lang.find_all('option')}
-                self.assertTrue({'en', 'kk', 'ru'}.issubset(values))
+                self.assertTrue({'en', 'kk', 'ru', 'zh', 'ja'}.issubset(values))
 
     def test_all_local_html_links_resolve(self):
         skipped = ('http://', 'https://', 'mailto:', 'tel:', 'javascript:', '#', 'data:')
@@ -88,6 +98,27 @@ class PortfolioChecks(unittest.TestCase):
         js = (ROOT / 'assets/js/intro.js').read_text(encoding='utf-8')
         self.assertIn('reducedMotion.matches', js)
         self.assertIn('is-exiting', js)
+
+    def test_intro_evidence_copy_has_all_five_translations(self):
+        translations = (ROOT / 'assets/js/i18n.js').read_text(encoding='utf-8')
+        match = re.search(r'const dictionaries=(\{.*?\});\s*function getLang', translations, re.S)
+        self.assertIsNotNone(match)
+        dictionaries = json.loads(match.group(1))
+        for language in ('en', 'ru', 'kk', 'zh', 'ja'):
+            block = dictionaries[language]
+            self.assertIn('introEvidenceHeading', block, language)
+            self.assertIn('introEvidenceFix', block, language)
+            self.assertIn('introEvidenceCheck', block, language)
+
+    def test_intro_review_override_and_static_reduced_motion_are_documented(self):
+        js = (ROOT / 'assets/js/intro.js').read_text(encoding='utf-8')
+        self.assertIn("get('intro') === '1'", js)
+        self.assertIn('alreadyPlayed && !forceReplay', js)
+        self.assertNotIn('alreadyPlayed || reducedMotion.matches', js)
+        self.assertTrue((ROOT / 'docs/INTRO_ISSUE_AND_FIX.md').exists())
+        evidence = BeautifulSoup((ROOT / 'evidence.html').read_text(encoding='utf-8'), 'html.parser')
+        self.assertIsNotNone(evidence.select_one('#intro-reliability-record'))
+        self.assertIsNotNone(evidence.select_one('#intro-reliability-record a[href="index.html?intro=1"]'))
 
     def test_evidence_page_includes_uploaded_screenshots_and_tsis_matrix(self):
         evidence = BeautifulSoup((ROOT / 'evidence.html').read_text(encoding='utf-8'), 'html.parser')
@@ -175,6 +206,126 @@ class PortfolioChecks(unittest.TestCase):
             errors = [r for r in rules if r.type == 'error']
             with self.subTest(css=css_file.name):
                 self.assertEqual(errors, [], str(errors))
+
+    def test_intro_has_three_theme_specific_visual_treatments_and_progress(self):
+        css = (ROOT / 'assets/css/tsis-enhancements.css').read_text(encoding='utf-8')
+        for theme in ('mass-effect', 'official', 'gta'):
+            self.assertIn(f'data-theme="{theme}"', css)
+        home = BeautifulSoup((ROOT / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+        self.assertIsNotNone(home.select_one('#intro-progress-fill'))
+        self.assertIsNotNone(home.select_one('#intro-progress-text'))
+        self.assertIsNotNone(home.select_one('[data-intro-skip]'))
+        evidence = BeautifulSoup((ROOT / 'evidence.html').read_text(encoding='utf-8'), 'html.parser')
+        self.assertIsNotNone(evidence.select_one('#intro-theme-specific-record'))
+        translations = (ROOT / 'assets/js/i18n.js').read_text(encoding='utf-8')
+        match = re.search(r'const dictionaries=(\{.*?\});\s*function getLang', translations, re.S)
+        self.assertIsNotNone(match)
+        dictionaries = json.loads(match.group(1))
+        for language in ('en', 'ru', 'kk', 'zh', 'ja'):
+            self.assertIn('introThemeValidation', dictionaries[language], language)
+
+
+    def test_shared_primary_navigation_is_uniform_and_mobile_ready(self):
+        expected = [
+            ('navHome', 'index.html'),
+            ('navGames', 'games.html'),
+            ('navMusic', 'music.html'),
+            ('navAnime', 'anime.html'),
+            ('navMovies', 'movies.html'),
+            ('navBooks', 'books.html'),
+            ('navMap', 'galaxy-map.html'),
+            ('navEvidence', 'evidence.html'),
+        ]
+        for page in self.pages:
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            nav = soup.select_one('.primary-nav')
+            with self.subTest(page=page.relative_to(ROOT)):
+                self.assertIsNotNone(soup.select_one('[data-nav-toggle][aria-controls="primary-nav"]'))
+                self.assertIsNotNone(nav)
+                links = nav.select('a.nav-link')
+                self.assertEqual(len(links), len(expected))
+                actual = []
+                for link in links:
+                    label = link.select_one('[data-i18n]')
+                    target = (page.parent / link['href'].split('#')[0]).resolve()
+                    actual.append((label.get('data-i18n') if label else None, target))
+                expected_targets = [(key, (ROOT / destination).resolve()) for key, destination in expected]
+                self.assertEqual(actual, expected_targets)
+
+    def test_project_team_members_and_university_details(self):
+        home = BeautifulSoup((ROOT / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+        team = home.select('#project-team .team-card')
+        self.assertEqual(len(team), 2)
+        visible = ' '.join(card.get_text(' ', strip=True) for card in team)
+        self.assertIn('Nazgul', visible)
+        self.assertIn('Nazarbayev University', visible)
+        self.assertIn('Yenlik', visible)
+        self.assertIn('National Medical University named after Toregeldy Sharmanov', visible)
+        translations = (ROOT / 'assets/js/i18n.js').read_text(encoding='utf-8')
+        match = re.search(r'const dictionaries=(\{.*?\});\s*function getLang', translations, re.S)
+        self.assertIsNotNone(match)
+        dictionaries = json.loads(match.group(1))
+        for language in ('en', 'ru', 'kk', 'zh', 'ja'):
+            self.assertIn('teamNazgulStudy', dictionaries[language])
+            self.assertIn('teamYenlikStudy', dictionaries[language])
+
+    def test_chinese_and_japanese_locales_cover_all_pages_and_content_copy(self):
+        translations = (ROOT / 'assets/js/i18n.js').read_text(encoding='utf-8')
+        match = re.search(r'const dictionaries=(\{.*?\});\s*function getLang', translations, re.S)
+        self.assertIsNotNone(match)
+        dictionaries = json.loads(match.group(1))
+        en_keys = set(dictionaries['en'])
+        self.assertEqual(len(en_keys), 167)
+        for language in ('zh', 'ja'):
+            self.assertEqual(set(dictionaries[language]), en_keys)
+        self.assertIn("'zh','ja'", translations)
+        self.assertIn("lang==='zh'?'zh-CN'", translations)
+        self.assertIn("lang==='ja'?'ja-JP'", translations)
+        for page in self.pages:
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            with self.subTest(page=page.relative_to(ROOT)):
+                self.assertTrue({'zh', 'ja'}.issubset({o.get('value') for o in soup.select('[data-language-select] option')}))
+                self.assertTrue(all(el.has_attr('data-lang-zh') and el.has_attr('data-lang-ja') for el in soup.select('[data-lang-en]')))
+                for meta in soup.select('meta[name="description"][data-description-en]'):
+                    self.assertTrue(meta.has_attr('data-description-zh'))
+                    self.assertTrue(meta.has_attr('data-description-ja'))
+
+    def test_evidence_filters_and_lightbox_cover_all_54_screenshots(self):
+        evidence = BeautifulSoup((ROOT / 'evidence.html').read_text(encoding='utf-8'), 'html.parser')
+        cards = evidence.select('.evidence-card')
+        self.assertEqual(len(cards), 54)
+        titles = [card.select_one('figcaption strong').get_text(' ', strip=True) for card in cards]
+        descriptions = [card.select_one('figcaption p').get_text(' ', strip=True) for card in cards]
+        self.assertEqual(len(set(titles)), 54)
+        self.assertEqual(len(set(descriptions)), 54)
+        filter_values = {button.get('data-evidence-filter') for button in evidence.select('[data-evidence-filter]')}
+        self.assertEqual(filter_values, {'all', 'planning', 'themes', 'engineering', 'features', 'media', 'intro', 'navigation'})
+        self.assertTrue(all(card.get('data-evidence-category') in filter_values for card in cards))
+        self.assertTrue(all(card.select_one('a[data-evidence-open]') for card in cards))
+        self.assertIsNotNone(evidence.select_one('[data-evidence-lightbox]'))
+        self.assertIn("document.querySelectorAll('.evidence-card [data-evidence-open]')", (ROOT / 'assets/js/evidence.js').read_text(encoding='utf-8'))
+
+    def test_collection_posters_are_local_and_tv_series_are_visible(self):
+        for page in (ROOT / 'anime.html', ROOT / 'movies.html'):
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            for img in soup.select('.poster-art img, .title-art img, .mini-poster img, .series-poster img'):
+                src = img.get('src', '')
+                self.assertFalse(src.startswith(('http://', 'https://')), f'{page.name}: {src}')
+                self.assertTrue((page.parent / src).exists(), f'{page.name}: {src}')
+        movies = BeautifulSoup((ROOT / 'movies.html').read_text(encoding='utf-8'), 'html.parser')
+        self.assertEqual(len(movies.select('.series-grid .series-card')), 3)
+        self.assertTrue(all(card.select_one('.series-poster img[src]') for card in movies.select('.series-grid .series-card')))
+
+    def test_intro_has_single_progress_indicator_and_theme_specific_labels(self):
+        home = BeautifulSoup((ROOT / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+        self.assertEqual(len(home.select('#intro-progress-text')), 1)
+        self.assertEqual(len(home.select('#intro-progress-fill')), 1)
+        self.assertFalse(home.select('.intro-percent'))
+        self.assertEqual(len(home.select('[data-theme-only="mass-effect"]')), 2)
+        self.assertEqual(len(home.select('[data-theme-except="mass-effect"]')), 2)
+        self.assertIn('map-orbit .planet', (ROOT / 'assets/css/tsis-enhancements.css').read_text(encoding='utf-8'))
+
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

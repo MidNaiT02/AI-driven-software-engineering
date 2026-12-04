@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Harry Potter films — original abstract poster art</title>
+  <desc id="desc">A moonlit fantasy school with towers, glowing windows and a trail of golden magic.</desc>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#101b39"/><stop offset=".65" stop-color="#35446b"/><stop offset="1" stop-color="#171b35"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#fff4d4"/><stop offset="1" stop-color="#d9b77a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#night)"/>
+  <circle cx="445" cy="190" r="125" fill="url(#moon)"/>
+  <circle cx="445" cy="190" r="48" fill="#f7e6bf" opacity=".9"/>
+  <g fill="#fff1c9" opacity=".8"><circle cx="92" cy="120" r="3"/><circle cx="180" cy="210" r="2"/><circle cx="300" cy="105" r="3"/><circle cx="520" cy="340" r="2"/><circle cx="72" cy="375" r="2"/></g>
+  <path d="M72 650 V440 L125 360 178 440 V650Z M170 650 V325 L230 250 290 325 V650Z M265 650 V400 L320 330 375 400 V650Z M365 650 V300 L430 215 495 300 V650Z M455 650 V430 L510 355 565 430 V650Z" fill="#151a31" stroke="#c5a66d" stroke-width="4"/>
+  <g fill="#f4c86b"><path d="M110 460h20v35h-20z M205 370h22v38h-22z M265 480h20v34h-20z M400 355h22v40h-22z M493 465h20v34h-20z"/></g>
+  <path d="M40 660 Q170 615 300 660 T560 655 L600 900 H0Z" fill="#080f25"/>
+  <path d="M120 760 Q220 705 260 650 T390 540" fill="none" stroke="#f4c86b" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <circle cx="390" cy="540" r="9" fill="#fff4bd"/>
+  <text x="36" y="790" fill="#f8edcf" font-family="Georgia,serif" font-size="55" letter-spacing="2">HARRY POTTER</text>
+  <text x="40" y="830" fill="#d8bd84" font-family="Arial,sans-serif" font-size="14" letter-spacing="6">A WORLD OF MAGIC</text>
+</svg>

@@ -26,7 +26,7 @@ Playlist IDs were supplied by the portfolio owner and are used through Spotify's
 
 ## Individual media art source URLs
 
-These remote image URLs are recorded for provenance and failure fallback. Rights must be checked before public display.
+These URLs are retained as historical source/provenance references. The current Anime and Movies & TV poster cards use the original local SVG artwork listed below rather than depending on these remote poster hosts. Other collection artwork may still use external sources; a public URL is not a licence, so rights must be checked before deployment.
 
 | Collection item | External image URL |
 |---|---|
@@ -51,3 +51,25 @@ These remote image URLs are recorded for provenance and failure fallback. Rights
 ## Music artist profile photographs (added)
 
 Artist portraits on the Music collection and artist detail pages are loaded at runtime from the public Deezer artist search endpoint (`https://api.deezer.com/search/artist`). The pages use the matching artist profile image returned by Deezer, include a source label/link on detail pages, and retain themed artwork if the lookup fails. The browser request uses the endpoint’s JSONP output because the public API does not provide CORS headers for ordinary `fetch`. Verify Deezer terms and image permissions before public/commercial use.
+
+
+## Locally authored poster fallback artwork (December 2026)
+
+To avoid fragile third-party hotlinks and empty poster gradients, the following title-card backgrounds are original vector illustrations created for this portfolio. They are visual interpretations, not official film, anime or television key art:
+
+- `assets/images/posters/i-want-to-eat-your-pancreas.svg`
+- `assets/images/posters/attack-on-titan.svg`
+- `assets/images/posters/your-lie-in-april.svg`
+- `assets/images/posters/cyberpunk-edgerunners.svg`
+- `assets/images/posters/interstellar.svg`
+- `assets/images/posters/arrival.svg`
+- `assets/images/posters/game-of-thrones.svg`
+- `assets/images/posters/a-knight-of-the-seven-kingdoms.svg`
+- `assets/images/posters/better-call-saul.svg`
+- `assets/images/posters/your-name.svg`
+- `assets/images/posters/harry-potter.svg`
+
+These assets are self-hosted and authored as abstract, typographic poster backgrounds. They are not presented as official promotional artwork.
+
+
+**Current card mapping (4 December 2026):** all five Anime cards and all six Movies & TV cards point to the local SVG artwork above. The corresponding old remote URLs in the provenance table are not used by those card images.

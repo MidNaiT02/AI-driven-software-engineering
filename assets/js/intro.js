@@ -7,8 +7,9 @@
   const replay = document.querySelector('[data-intro-replay]');
   const progressFill = intro.querySelector('#intro-progress-fill');
   const progressText = intro.querySelector('#intro-progress-text');
-  const percent = intro.querySelector('.intro-percent');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // ?intro=1 is a deterministic preview/review override; it does not change normal session behavior.
+  const forceReplay = new URLSearchParams(window.location.search).get('intro') === '1';
   const background = () => document.querySelectorAll('.site-header, main, .site-footer');
   let closeTimer = 0;
   let removeTimer = 0;
@@ -48,7 +49,6 @@
     const value = Math.round(eased * 100);
     if (progressFill) progressFill.style.width = `${value}%`;
     if (progressText) progressText.textContent = `INITIALIZING PORTFOLIO... ${value}%`;
-    if (percent) percent.textContent = `${String(value).padStart(2, '0')}%`;
     if (ratio < 1) frame = window.requestAnimationFrame(updateProgress);
     else closeTimer = window.setTimeout(dismiss, 450);
   }
@@ -66,7 +66,6 @@
     background().forEach((node) => { node.inert = true; });
     if (progressFill) progressFill.style.width = '0%';
     if (progressText) progressText.textContent = 'INITIALIZING PORTFOLIO... 0%';
-    if (percent) percent.textContent = '00%';
     void intro.offsetWidth;
     if (reducedMotion.matches) {
       intro.classList.add('intro-static');
@@ -87,10 +86,11 @@
 
   let alreadyPlayed = false;
   try { alreadyPlayed = sessionStorage.getItem('portfolio-intro-played') === 'true'; } catch (_) {}
-  if (alreadyPlayed || reducedMotion.matches) {
+  if (alreadyPlayed && !forceReplay) {
     intro.hidden = true;
     intro.setAttribute('aria-hidden', 'true');
     return;
   }
+  // Reduced-motion visitors still receive the intro as a static, accessible screen.
   play();
 })();

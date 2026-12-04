@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="A personal bookshelf with The Master and Margarita, Fire and Blood, and Harry Potter." data-description-en="Books collection and individual reading pages." data-description-kk="Кітаптар жинағы және әр шығармаға арналған жеке беттер." data-description-ru="Коллекция книг и отдельные страницы произведений." name="description"/>
+<meta content="A personal bookshelf with The Master and Margarita, Fire and Blood, and Harry Potter." data-description-en="Books collection and individual reading pages." data-description-zh="书籍合集与独立阅读介绍页面。" data-description-ja="本のコレクションと各作品の個別紹介ページ。" data-description-kk="Кітаптар жинағы және әр шығармаға арналған жеке беттер." data-description-ru="Коллекция книг и отдельные страницы произведений." name="description"/>
 <meta content="#07111d" name="theme-color"/>
 <title>Books · Abilkaiyr Akzhigitov</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -13,14 +13,17 @@
 <link href="assets/css/site.css" rel="stylesheet"/>
 <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="assets/css/tsis-enhancements.css" rel="stylesheet"/></head>
 <body data-page="books">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" data-i18n="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="header-inner">
 <a aria-label="Abilkaiyr Akzhigitov home" class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>ABILKAIYR<span class="brand-dot">.</span></span></a>
-<nav aria-label="Main navigation" class="primary-nav"><a class="nav-link" href="index.html"><span data-i18n="navHome">Home</span></a><a class="nav-link" href="games.html"><span data-i18n="navGames">Games</span></a><a class="nav-link" href="music.html"><span data-i18n="navMusic">Music</span></a><a class="nav-link" href="anime.html"><span data-i18n="navAnime">Anime</span></a><a class="nav-link" href="movies.html"><span data-i18n="navMovies">Movies &amp; TV</span></a><a aria-current="page" class="nav-link is-active" href="books.html"><span data-i18n="navBooks">Books</span></a></nav>
-<div aria-label="Visual style" class="theme-switcher" role="group"><button aria-pressed="false" class="theme-btn" data-theme-value="official" type="button">Official</button><button aria-pressed="true" class="theme-btn" data-theme-value="mass-effect" type="button">Mass Effect</button><button aria-pressed="false" class="theme-btn" data-theme-value="gta" type="button">GTA VI</button></div>
-<label class="language-control"><span class="visually-hidden">Language</span><select aria-label="Select language" class="language-select" data-language-select=""><option value="en">EN</option><option value="kk">ҚАЗ</option><option value="ru">РУС</option></select></label></div>
-</header>
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation" class="nav-toggle" data-nav-toggle data-i18n-aria="menuAria" type="button"><span aria-hidden="true">☰</span><span data-i18n="menuLabel">Menu</span></button>
+<nav aria-label="Main navigation" class="primary-nav" data-i18n-aria="navigationLabel" id="primary-nav"><a class="nav-link" href="index.html"><span data-i18n="navHome">Home</span></a><a class="nav-link" href="games.html"><span data-i18n="navGames">Games</span></a><a class="nav-link" href="music.html"><span data-i18n="navMusic">Music</span></a><a class="nav-link" href="anime.html"><span data-i18n="navAnime">Anime</span></a><a class="nav-link" href="movies.html"><span data-i18n="navMovies">Movies &amp; TV</span></a><a class="nav-link is-active" href="books.html" aria-current="page"><span data-i18n="navBooks">Books</span></a><a class="nav-link" href="galaxy-map.html"><span data-i18n="navMap">Galaxy Map</span></a><a class="nav-link" href="evidence.html"><span data-i18n="navEvidence">Evidence</span></a></nav>
+<div class="header-controls">
+<div aria-label="Visual style" class="theme-switcher" data-i18n-aria="visualStyleLabel" role="group"><button aria-pressed="false" class="theme-btn" data-theme-value="official" type="button">Official</button><button aria-pressed="false" class="theme-btn" data-theme-value="mass-effect" type="button">Mass Effect</button><button aria-pressed="false" class="theme-btn" data-theme-value="gta" type="button">GTA VI</button></div>
+<label class="language-control"><span class="language-label" data-i18n="language">Language</span><select aria-label="Select language" data-i18n-aria="language" class="language-select" data-language-select=""><option value="en">EN</option><option value="kk">ҚАЗ</option><option value="ru">РУС</option><option value="zh">中文</option><option value="ja">日本語</option></select></label>
+</div>
+</div></header>
 <main class="collection-main" id="main">
 <section class="collection-hero books-hero reveal"><div><p class="eyebrow">COLLECTION 05 / BETWEEN THE PAGES</p><h1 data-i18n-html="booksHeroTitle">Worlds made<br/><em>of words.</em></h1><p class="hero-lede" data-i18n="booksHeroLead">Books are another kind of universe: they let a single sentence open a door into a different time, place or imagination.</p></div><div aria-hidden="true" class="book-stack"><div class="book book-one"><span>THE MASTER<br/>AND MARGARITA</span></div><div class="book book-two"><span>FIRE<br/>&amp; BLOOD</span></div><div class="book book-three"><span>HARRY<br/>POTTER</span></div></div></section>
 <section class="section-block reveal"><div class="section-heading"><p class="eyebrow">THE BOOKSHELF</p><h2 data-i18n-html="booksSectionTitle">Three worlds to revisit<span class="accent-period">.</span></h2></div><div class="book-grid">
@@ -30,7 +33,7 @@
 </div></section>
 <section class="quote-strip reveal"><span>READING NOTE</span><p>A good book gives you somewhere to go when you have to stay where you are.</p></section>
 </main>
-<footer class="site-footer"><div><span class="footer-mark">&lt;/&gt;</span> Abilkaiyr Akzhigitov</div><p>Built with curiosity, stories and code.</p><nav class="footer-extra"><a href="hotel-booking.html">Project case study</a><a href="galaxy-map.html">Galaxy Map</a><a href="terminal.html">Terminal</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="learning.html">Learning</a><a href="cv.html">CV</a><a href="evidence.html" data-i18n="navEvidence">Evidence</a></nav><a href="mailto:aabil200601@gmail.com">Get in touch ↗</a></footer>
+<footer class="site-footer"><div><span class="footer-mark">&lt;/&gt;</span> Abilkaiyr Akzhigitov</div><p data-i18n="footerLine">Built with curiosity, stories and code.</p><nav class="footer-extra"><a href="hotel-booking.html" data-i18n="projectCaseStudy">Project case study</a><a href="galaxy-map.html" data-i18n="navMap">Galaxy Map</a><a href="terminal.html" data-i18n="terminalLink">Terminal</a><a href="education.html" data-i18n="educationLink">Education</a><a href="skills.html" data-i18n="skillsLink">Skills</a><a href="learning.html" data-i18n="learningLink">Learning</a><a href="cv.html" data-i18n="cv">CV</a><a href="evidence.html" data-i18n="navEvidence">Evidence</a></nav><a href="mailto:aabil200601@gmail.com" data-i18n="getInTouch">Get in touch ↗</a></footer>
 <div aria-hidden="true" class="scroll-progress"><span id="scroll-progress-fill"></span></div>
 <script defer="" src="assets/js/site.js"></script><script defer="" src="assets/js/i18n.js"></script>
 </body>
