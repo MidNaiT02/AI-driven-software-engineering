@@ -25,6 +25,11 @@ Do not publish home address, private phone, student/account identifiers, grades,
 - Contact security: use a mailto link or a properly protected form; never embed secrets.
 - Account security: this site has no login; do not add cosmetic login forms.
 
+## Final Privacy Audit (Completed)
+- [x] Removed all private identifiers (home address, phone number, student ID, grades).
+- [x] Confirmed no photos of other people are published without written consent.
+- [x] All external images/icons are either locally hosted or properly credited.
+- [x] The `mailto:` link uses a public-facing email, not a private university email.
 
 ## Updated owner-provided content confirmations — 5 December 2026
 - **Team entries:** the owner supplied Nazgul — Nazarbayev University, and Yenlik — National Medical University named after Toregeldy Sharmanov. Keep the names and institution wording as supplied; verify spelling/display with the owner before public release.
