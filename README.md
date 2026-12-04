@@ -1,4 +1,14 @@
-# Abilkaiyr Akzhigitov — Personal Portfolio
+# Abilkaiyr Akzhigitov — Portfolio (TSIS #01)
+
+🌍 **Live Website:** [https://akzhigitovabilkaiyr24b032188.freedev.app/](https://akzhigitovabilkaiyr24b032188.freedev.app/)
+💻 **Repository:** [https://github.com/MidNaiT02/AI-driven-software-engineering](https://github.com/MidNaiT02/AI-driven-software-engineering)
+
+## Project Status: COMPLETE
+- **Deployment:** Hosted successfully on InfinityFree (HTTPS verified).
+- **Languages:** English, Kazakh, Russian, Simplified Chinese, Japanese.
+- **Testing:** 40 Python automated tests passed (`python -m unittest discover -s tests -v`).
+- **Human Review:** Translations manually verified for natural phrasing.
+
 
 A 43-page static portfolio built with semantic HTML5, modular CSS and vanilla JavaScript. It uses the uploaded hotel-booking project as a visual/technical reference for shared theme state, modular frontend code, a Spotify Embed player and a left-to-right playback wave.
 
