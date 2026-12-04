@@ -14,3 +14,17 @@ The teacher's required filenames and formats are strict. This source ZIP is not 
 
 ## Updated source and evidence status — 5 December 2026
 The current portfolio source has 43 HTML pages, three themes and five locales. Source-level localization covers 167 shared UI keys per locale plus 670 page-content source strings and 851 localized element annotations. The latest automated run passes 33 Python tests and all 8 JavaScript syntax checks. The Language label/select use a source-tested 16px grid gutter. Bekzat's feedback record, the updated Agile backlog and the image-permission owner attestation are included. The required report PDF, curated exact AI evidence PDF, final demo file, presentation PPTX, teacher checkpoint records, native-speaker sign-off, final peer/browser screenshots and public HTTPS deployment are not certified complete by this source ZIP.
+
+# Submission Package Status
+
+| Item | Status | Notes |
+|---|---|---|
+| Deployment to InfinityFree | ✅ Complete | Live URL: https://akzhigitovabilkaiyr24b032188.freedev.app/ |
+| Human Translation Review | ✅ Complete | Manually reviewed EN, KK, RU, ZH, JA. |
+| Privacy & Consent Check | ✅ Complete | No private data published. |
+| Teacher Feedback Recorded | ✅ Complete | Logged in `AGILE_BACKLOG.md`. |
+| `01_Report.pdf` | ⏳ In Progress | To be generated from MD files. |
+| `02_Source_Code.zip` | ⏳ In Progress | To be downloaded from GitHub. |
+| `03_AI_Evidence.pdf` | ⏳ In Progress | To be generated from AI logs. |
+| `04_Demo.txt` | ⏳ In Progress | To be created with final links. |
+| `05_presentation.pptx` | ⏳ In Progress | To be created for final defense. |
