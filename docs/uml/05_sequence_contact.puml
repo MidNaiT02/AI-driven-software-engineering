@@ -1,0 +1,20 @@
+@startuml 05_sequence_contact
+skinparam shadowing false
+title Sequence - Contact via outbound links
+actor Visitor as U
+participant "Page\n(Let's connect)" as P
+participant Browser as B
+participant "External target\n(mail client / GitHub)" as X
+
+U -> P : click Email / "Let's connect"
+P -> B : navigate to mailto: or https:// link
+alt mailto link
+  B -> X : open default mail client
+  X --> U : compose window
+  U -> X : write and send message
+else GitHub / profile link
+  B -> X : HTTPS GET profile (new tab)
+  X --> U : profile page
+end
+note over P, X : Static site has no backend; no form data is stored or sent by the site.
+@enduml

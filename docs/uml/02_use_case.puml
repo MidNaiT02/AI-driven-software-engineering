@@ -1,0 +1,40 @@
+@startuml 02_use_case
+left to right direction
+skinparam shadowing false
+title Use Case Diagram - Portfolio Website
+
+actor "Visitor" as V
+actor "Reviewer / Instructor" as R
+actor "Maintainer (author)" as M
+actor "Spotify" as SP <<external>>
+
+rectangle "Portfolio Website" {
+  usecase "View pages" as UC1
+  usecase "Switch language (EN/KK/RU/ZH/JA)" as UC2
+  usecase "Switch theme (3)" as UC3
+  usecase "Browse hobby collections" as UC4
+  usecase "Play music / Spotify embed" as UC5
+  usecase "Skip or replay intro" as UC6
+  usecase "Use terminal" as UC7
+  usecase "Contact via outbound links" as UC8
+  usecase "Inspect evidence and docs" as UC9
+  usecase "Run test suite" as UC10
+  usecase "Deploy static files" as UC11
+}
+
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC5
+V --> UC6
+V --> UC7
+V --> UC8
+R --> UC9
+R --> UC1
+M --> UC10
+M --> UC11
+UC4 ..> UC1 : <<include>>
+UC5 ..> UC4 : <<extend>>
+UC5 --> SP
+@enduml

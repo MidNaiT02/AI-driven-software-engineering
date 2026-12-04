@@ -1,0 +1,26 @@
+@startuml 07_deployment
+skinparam shadowing false
+title Deployment Diagram
+
+node "User device" {
+  node "Web browser" as BR {
+    artifact "HTML/CSS/JS runtime" as RT
+    database "localStorage" as LS
+  }
+}
+node "Static hosting (freedev.app)" {
+  node "Web server\n(Apache / Nginx)" as WS
+  artifact "*.html, assets/css,\nassets/js, images, docs" as FS
+}
+cloud "Google Fonts" as GF
+cloud "Spotify embed" as SP
+node "Developer machine / GitHub" as DEV {
+  artifact "Repository + 40 unit tests" as REPO
+}
+
+BR --> WS : HTTPS GET
+WS .. FS
+BR --> GF : CSS + fonts
+BR --> SP : iframe
+DEV --> FS : upload / deploy
+@enduml

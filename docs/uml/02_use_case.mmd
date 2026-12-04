@@ -1,0 +1,32 @@
+%% Mermaid has no native use-case diagram; this flowchart is the standard workaround.
+flowchart LR
+  V(["Visitor"])
+  R(["Reviewer / Instructor"])
+  M(["Maintainer (author)"])
+  subgraph System["Portfolio Website"]
+    UC1(["View pages"])
+    UC2(["Switch language (5)"])
+    UC3(["Switch theme (3)"])
+    UC4(["Browse hobby collections"])
+    UC5(["Play music / Spotify embed"])
+    UC6(["Skip or replay intro"])
+    UC7(["Use terminal"])
+    UC8(["Contact (outbound links)"])
+    UC9(["Inspect evidence and docs"])
+    UC10(["Run test suite"])
+    UC11(["Deploy static files"])
+  end
+  V --> UC1
+  V --> UC2
+  V --> UC3
+  V --> UC4
+  V --> UC5
+  V --> UC6
+  V --> UC7
+  V --> UC8
+  R --> UC9
+  R --> UC1
+  M --> UC10
+  M --> UC11
+  UC4 -. include .-> UC1
+  UC5 -. extend .-> UC4

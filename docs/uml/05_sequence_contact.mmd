@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor U as Visitor
+  participant P as Page (Let's connect)
+  participant B as Browser
+  participant X as External target (mail client / GitHub)
+  U->>P: click "Let's connect" / Email
+  P->>B: navigate to mailto: or https:// link
+  alt mailto link
+    B->>X: open default mail client with recipient
+    X-->>U: compose window
+    U->>X: write and send message
+  else GitHub / profile link
+    B->>X: HTTPS GET profile (new tab)
+    X-->>U: profile page
+  end
+  Note over P,X: The static site has no backend, so no form data is stored or sent by the site itself.

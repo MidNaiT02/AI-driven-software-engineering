@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph Browser["Client - Browser"]
+    HTML["HTML pages (41)"]
+    CSS["CSS: site.css + tsis-enhancements.css"]
+    SITE["site.js (theme, nav, intro)"]
+    I18N["i18n.js + ui_extra dictionary"]
+    MUSIC["music.js (canvas waveform)"]
+    ARTIST["artist.js (Spotify embed)"]
+    TERM["terminal.js (allow-list)"]
+    LS[("localStorage: theme, language")]
+  end
+  subgraph Host["Static Host (freedev.app)"]
+    FILES["Static files: HTML, CSS, JS, images"]
+  end
+  FONTS["Google Fonts"]
+  SPOTIFY["Spotify embed"]
+  HTML --> CSS
+  HTML --> SITE
+  HTML --> I18N
+  HTML --> MUSIC
+  HTML --> ARTIST
+  HTML --> TERM
+  SITE <--> LS
+  I18N <--> LS
+  Host -- "HTTPS GET" --> Browser
+  Browser -- "CSS and fonts" --> FONTS
+  ARTIST -- "iframe" --> SPOTIFY

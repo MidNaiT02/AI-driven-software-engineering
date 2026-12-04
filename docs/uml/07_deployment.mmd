@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph Device["User device"]
+    BR["Web browser (Chrome / Safari / Firefox)"]
+    LS[("localStorage")]
+  end
+  subgraph Host["Static hosting - freedev.app"]
+    WS["Web server (Apache / Nginx)"]
+    FS["Files: *.html, assets/css, assets/js, images, docs"]
+  end
+  GF["Google Fonts (fonts.googleapis.com / gstatic)"]
+  SP["Spotify (open.spotify.com/embed)"]
+  GH["GitHub repo + tests (developer machine / CI)"]
+  BR -- "HTTPS GET" --> WS
+  WS --- FS
+  BR --- LS
+  BR -- "CSS + fonts" --> GF
+  BR -- "iframe" --> SP
+  GH -- "upload / deploy" --> FS

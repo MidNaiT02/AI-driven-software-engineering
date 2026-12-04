@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor U as Visitor
+  participant UI as Language selector
+  participant I as i18n.js
+  participant D as Dictionaries (ui_extra, content)
+  participant DOM as Page DOM
+  participant LS as localStorage
+  U->>UI: choose "Русский"
+  UI->>I: change event (ru)
+  I->>I: validate against 5 locales
+  I->>D: read ru strings (already loaded in memory)
+  D-->>I: translations
+  I->>DOM: set html lang="ru"
+  I->>DOM: replace text of [data-i18n] / [data-lang-ru] nodes
+  I->>LS: save language = ru
+  I-->>UI: update selected option
+  DOM-->>U: page shown in Russian (no reload, no network)

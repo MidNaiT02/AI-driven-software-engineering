@@ -1,0 +1,34 @@
+@startuml 06_activity
+skinparam shadowing false
+title Activity - Visitor navigation to Achievements
+start
+:Open homepage;
+if (Saved theme / language?) then (yes)
+  :Restore from localStorage;
+else (no)
+  :Default Mass Effect + English;
+endif
+:Intro animation;
+if (Skip / Esc / reduced motion?) then (yes)
+else (no)
+  :Play ~4.6 s intro;
+endif
+:Show homepage;
+if (Change language or theme?) then (yes)
+  :Update DOM instantly;
+endif
+:Scroll sections 01-08;
+:Open Achievements;
+:Read Smart City Kyzylorda Hackathon 2022;
+repeat
+  if (Explore more?) then (Hobbies)
+    :Collection page;
+    :Detail page;
+    :Back link;
+  elseif () then (Evidence)
+    :Filter and open lightbox;
+  else (No)
+  endif
+repeat while (Continue exploring?) is (yes) not (no)
+stop
+@enduml

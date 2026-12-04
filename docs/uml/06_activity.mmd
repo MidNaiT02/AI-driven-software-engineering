@@ -1,0 +1,18 @@
+flowchart TD
+  A([Open homepage]) --> B{Saved theme / language?}
+  B -- yes --> C[Restore from localStorage]
+  B -- no --> D[Default: Mass Effect + English]
+  C --> E[Intro animation]
+  D --> E
+  E --> F{Skip?}
+  F -- "Skip / Esc / reduced motion" --> G[Show homepage]
+  F -- no --> H[Play ~4.6 s intro] --> G
+  G --> I{Change language or theme?}
+  I -- yes --> J[Update DOM instantly] --> K
+  I -- no --> K[Scroll sections 01-08]
+  K --> L[Open Achievements]
+  L --> M[Read Smart City Kyzylorda Hackathon 2022]
+  M --> N{Explore more?}
+  N -- Hobbies --> O[Collection page] --> P[Detail page] --> Q[Back link] --> N
+  N -- Evidence --> R[Filter and open lightbox] --> N
+  N -- no --> S([End])

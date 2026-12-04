@@ -1,0 +1,99 @@
+@startuml 03_class
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+title Class Diagram - Content Model and Front-End Modules
+
+class Page {
+  +path: String
+  +title: String
+  +lang: Locale
+  +theme: Theme
+}
+class CollectionPage {
+  +collectionName: String
+  +listItems(): Item[]
+}
+class DetailPage {
+  +summary: String
+  +metaRow: String
+  +shortInfo: String
+  +returnLink: String
+}
+class Item {
+  +slug: String
+  +title: String
+  +creator: String
+  +year: int
+  +genre: String
+  +posterPath: String
+}
+class Game
+class Anime
+class MovieOrSeries
+class Book
+class Artist {
+  +spotifyArtistId: String
+}
+class Playlist
+enum Theme {
+  official
+  mass_effect
+  gta
+}
+enum Locale {
+  en
+  kk
+  ru
+  zh
+  ja
+}
+class ThemeManager {
+  +apply(theme)
+  +restore()
+}
+class I18nEngine {
+  +setLanguage(locale)
+  +translate(node)
+  +restore()
+}
+class MusicPlayer {
+  +drawWave()
+  +stopWave()
+}
+class ArtistEmbed {
+  +inject(spotifyId)
+  +fallback()
+}
+class Terminal {
+  +allowList: String[]
+  +run(command)
+}
+class Asset {
+  +path: String
+  +altText: String
+  +isLocal: bool
+}
+class EvidenceItem {
+  +category: String
+  +screenshotPath: String
+}
+
+Page <|-- CollectionPage
+Page <|-- DetailPage
+Item <|-- Game
+Item <|-- Anime
+Item <|-- MovieOrSeries
+Item <|-- Book
+Item <|-- Artist
+Item <|-- Playlist
+CollectionPage "1" o-- "1..*" Item
+DetailPage "1" --> "1" Item
+Item "1" --> "0..1" Asset
+Page --> Theme
+Page --> Locale
+ThemeManager ..> Theme
+I18nEngine ..> Locale
+MusicPlayer ..> Playlist
+ArtistEmbed ..> Artist
+EvidenceItem --> Asset
+@enduml

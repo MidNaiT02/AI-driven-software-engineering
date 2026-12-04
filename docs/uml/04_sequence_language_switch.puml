@@ -1,0 +1,21 @@
+@startuml 04_sequence_language_switch
+skinparam shadowing false
+title Sequence - Switch language to Russian
+actor Visitor as U
+participant "Language selector" as UI
+participant "i18n.js" as I
+participant "Dictionaries\n(ui_extra, content)" as D
+participant "Page DOM" as DOM
+database "localStorage" as LS
+
+U -> UI : choose "Русский"
+UI -> I : change event (ru)
+I -> I : validate against 5 locales
+I -> D : read ru strings (already in memory)
+D --> I : translations
+I -> DOM : set <html lang="ru">
+I -> DOM : replace text of [data-i18n] / [data-lang-ru]
+I -> LS : save language = ru
+I --> UI : update selected option
+DOM --> U : page rendered in Russian\n(no reload, no network)
+@enduml

@@ -1,0 +1,95 @@
+classDiagram
+  class Page {
+    +String path
+    +String title
+    +Locale lang
+    +Theme theme
+  }
+  class CollectionPage {
+    +String collectionName
+    +listItems() Item[]
+  }
+  class DetailPage {
+    +String summary
+    +String metaRow
+    +String shortInfo
+    +String returnLink
+  }
+  class Item {
+    +String slug
+    +String title
+    +String creator
+    +int year
+    +String genre
+    +String posterPath
+  }
+  class Game
+  class Anime
+  class MovieOrSeries
+  class Book
+  class Artist {
+    +String spotifyArtistId
+  }
+  class Playlist
+  class Theme {
+    <<enumeration>>
+    official
+    mass-effect
+    gta
+  }
+  class Locale {
+    <<enumeration>>
+    en
+    kk
+    ru
+    zh
+    ja
+  }
+  class ThemeManager {
+    +apply(theme)
+    +restore()
+  }
+  class I18nEngine {
+    +setLanguage(locale)
+    +translate(node)
+    +restore()
+  }
+  class MusicPlayer {
+    +drawWave()
+    +stopWave()
+  }
+  class ArtistEmbed {
+    +inject(spotifyId)
+    +fallback()
+  }
+  class Terminal {
+    +allowList: String[]
+    +run(command)
+  }
+  class Asset {
+    +String path
+    +String altText
+    +bool isLocal
+  }
+  class EvidenceItem {
+    +String category
+    +String screenshotPath
+  }
+  Page <|-- CollectionPage
+  Page <|-- DetailPage
+  Item <|-- Game
+  Item <|-- Anime
+  Item <|-- MovieOrSeries
+  Item <|-- Book
+  Item <|-- Artist
+  Item <|-- Playlist
+  CollectionPage "1" o-- "1..*" Item
+  DetailPage "1" --> "1" Item
+  Item "1" --> "0..1" Asset
+  Page --> Theme
+  Page --> Locale
+  ThemeManager ..> Theme
+  I18nEngine ..> Locale
+  MusicPlayer ..> Playlist
+  ArtistEmbed ..> Artist
+  EvidenceItem --> Asset

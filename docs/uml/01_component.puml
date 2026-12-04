@@ -1,0 +1,35 @@
+@startuml 01_component
+skinparam componentStyle rectangle
+skinparam shadowing false
+title Component Diagram - Static Portfolio
+
+package "Browser (Client)" {
+  [HTML Pages (41)] as HTML
+  [CSS\nsite.css + tsis-enhancements.css] as CSS
+  [site.js\ntheme, nav, intro] as SITE
+  [i18n.js + ui_extra\n5 locales] as I18N
+  [music.js\ncanvas waveform] as MUSIC
+  [artist.js\nSpotify embed] as ARTIST
+  [terminal.js\nallow-list commands] as TERM
+  database "localStorage\ntheme, language" as LS
+}
+
+node "Static Host (freedev.app)" {
+  [Static files\nHTML / CSS / JS / images] as FILES
+}
+
+cloud "Google Fonts" as FONTS
+cloud "Spotify" as SPOTIFY
+
+HTML --> CSS
+HTML --> SITE
+HTML --> I18N
+HTML --> MUSIC
+HTML --> ARTIST
+HTML --> TERM
+SITE <--> LS
+I18N <--> LS
+FILES --> HTML : HTTPS GET
+HTML ..> FONTS : CSS + font files
+ARTIST ..> SPOTIFY : iframe
+@enduml
