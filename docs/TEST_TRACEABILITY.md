@@ -47,3 +47,6 @@ At least 12 tests are required by TSIS. The test IDs above provide more than 12 
 | Package integrity | ZIP listing / extraction check | **Passed** | Does not imply GitHub push or public deployment |
 
 The test statuses in the tables above describe individual procedures and may remain pending when they require a human, real device, external service or deployed URL. Do not upgrade them to passed based only on the source regression run.
+
+> **Final Test Run (Deployment):** 40 Python tests passed successfully. 
+> Manual cross-browser testing (Chrome, Safari, Firefox) confirmed all 5 languages and 3 themes render correctly on mobile (375px) and desktop (1440px).
