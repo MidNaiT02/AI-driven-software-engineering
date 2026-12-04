@@ -11,3 +11,7 @@
 9. AI workflow: prompts, accepted/corrected/rejected suggestions.
 10. Deployment: InfinityFree HTTPS URL, launch proof and limitations.
 11. Reflection and next steps.
+
+
+## Updated presentation evidence — 5 December 2026
+Include the complete five-locale localization scope (EN / KK / RU / ZH-CN / JA-JP): 167 shared interface keys per locale, 670 page-content strings and 851 localized HTML annotations across 43 pages. Demonstrate the Language label/select 16px gutter, Bekzat's original findings and the corrections, and the 54-card Evidence filter/lightbox. Present the 33 passing Python tests and 8 JavaScript syntax checks as automated source checks only; identify native-speaker review, owner-browser visual checks and live HTTPS deployment as outstanding evidence.

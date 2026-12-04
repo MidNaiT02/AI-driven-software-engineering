@@ -32,3 +32,7 @@ The homepage intro is designed to run once per browser session. `assets/js/intro
 ## Theme-specific follow-up
 
 The subsequent full-screen intro refinement is documented in `docs/INTRO_THEME_SPECIFIC_UPDATE_EVIDENCE.md` and on `evidence.html#intro-theme-specific-record`. It records the Mass Effect, Official and GTA VI treatments, progress/Skip behavior, and the current static/replay accessibility approach. The same browser/deployment limitation applies: code-level tests do not replace visual verification.
+
+
+## Current regression status — 5 December 2026
+The original intro defect and its historical correction remain described above. The current project-wide regression suite reports 33 passing Python tests, including assertions for one progress indicator, replay/skip behavior, reduced-motion handling and theme-specific intro labels. All 8 JavaScript files also pass syntax checks. The latest suite does not replace recording the intro in the owner's normal browser or on the final HTTPS deployment; those visual checks remain pending.

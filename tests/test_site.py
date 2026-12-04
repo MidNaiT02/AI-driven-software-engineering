@@ -20,7 +20,8 @@ class PortfolioChecks(unittest.TestCase):
 
     def test_language_label_and_selector_have_explicit_visible_spacing(self):
         css = (ROOT / 'assets/css/tsis-enhancements.css').read_text(encoding='utf-8')
-        self.assertRegex(css, r'\.language-control\s*>\s*\.language-label\s*\{[^}]*margin-right:\s*14px')
+        self.assertRegex(css, r'\.language-control\s*\{[^}]*display:\s*inline-grid')
+        self.assertRegex(css, r'\.language-control\s*\{[^}]*column-gap:\s*16px')
         for page in self.pages:
             soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
             with self.subTest(page=page.relative_to(ROOT)):
@@ -164,6 +165,20 @@ class PortfolioChecks(unittest.TestCase):
                 self.assertIsNotNone(soup.select_one('#playback-wave'))
                 self.assertIsNotNone(soup.find('script', src=lambda v: v and 'music.js' in v))
 
+    def test_five_locale_guidance_and_bekzat_review_are_documented(self):
+        agents = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        self.assertIn('`zh` (Simplified Chinese)', agents)
+        self.assertIn('`ja` (Japanese)', agents)
+        backlog = (ROOT / 'docs/AGILE_BACKLOG.md').read_text(encoding='utf-8')
+        self.assertIn('Bekzat', backlog)
+        self.assertIn('Source-level five-language localization is complete', backlog)
+        review = ROOT / 'docs/BEKZAT_PEER_REVIEW.md'
+        self.assertTrue(review.exists())
+        self.assertIn('owner states that they have permission', review.read_text(encoding='utf-8'))
+        inventory = (ROOT / 'docs/CONTENT_INVENTORY.md').read_text(encoding='utf-8')
+        self.assertIn('670 unique English source strings', inventory)
+        self.assertIn('Paragraphs, list items, blockquotes', inventory)
+
     def test_documents_and_editable_diagrams_exist(self):
         for name in ['REQUIREMENTS.md','CONTENT_PRIVACY_ASSET_REGISTER.md','ARCHITECTURE.md','AGILE_BACKLOG.md','SITE_MAP_AND_WIREFRAMES.md','AI_WORKFLOW_LOG.md','TEST_TRACEABILITY.md','DEPLOYMENT_CHECKLIST.md','REFLECTION_DRAFT.md']:
             self.assertTrue((ROOT/'docs'/name).exists(), name)
@@ -269,7 +284,7 @@ class PortfolioChecks(unittest.TestCase):
             self.assertIn('teamNazgulStudy', dictionaries[language])
             self.assertIn('teamYenlikStudy', dictionaries[language])
 
-    def test_chinese_and_japanese_locales_cover_all_pages_and_content_copy(self):
+    def test_chinese_and_japanese_locales_are_offered_on_all_pages_and_localized_fields_exist(self):
         translations = (ROOT / 'assets/js/i18n.js').read_text(encoding='utf-8')
         match = re.search(r'const dictionaries=(\{.*?\});\s*function getLang', translations, re.S)
         self.assertIsNotNone(match)
@@ -324,6 +339,101 @@ class PortfolioChecks(unittest.TestCase):
         self.assertEqual(len(home.select('[data-theme-only="mass-effect"]')), 2)
         self.assertEqual(len(home.select('[data-theme-except="mass-effect"]')), 2)
         self.assertIn('map-orbit .planet', (ROOT / 'assets/css/tsis-enhancements.css').read_text(encoding='utf-8'))
+
+
+
+    def test_all_static_paragraphs_are_localized_in_all_five_languages(self):
+        locale_data = {}
+        for locale_file in sorted((ROOT / 'locales').glob('*.json')):
+            fragment = json.loads(locale_file.read_text(encoding='utf-8'))
+            self.assertFalse(set(locale_data) & set(fragment), f'duplicate keys in {locale_file.name}')
+            for key, values in fragment.items():
+                self.assertEqual(len(values), 4, key)
+                self.assertTrue(all(isinstance(v, str) and v.strip() for v in values), key)
+            locale_data.update(fragment)
+        self.assertGreaterEqual(len(locale_data), 650)
+
+        source = (ROOT / 'assets/js/content-i18n.js').read_text(encoding='utf-8')
+        match = re.search(r'window\.PORTFOLIO_CONTENT_I18N\s*=\s*(\{.*\});', source, re.S)
+        self.assertIsNotNone(match)
+        content_dictionary = json.loads(match.group(1))
+        self.assertEqual(len(content_dictionary), len(locale_data))
+
+        shared_source = (ROOT / 'assets/js/i18n.js').read_text(encoding='utf-8')
+        shared_match = re.search(r'const dictionaries=(\{.*?\});\s*function getLang', shared_source, re.S)
+        self.assertIsNotNone(shared_match)
+        shared_dictionaries = json.loads(shared_match.group(1))
+
+        localized_attrs = ('data-i18n', 'data-i18n-html', 'data-lang-en', 'data-content-i18n')
+        exempt_tags = {'strong', 'b', 'code'}  # names, work titles and technical identifiers remain original
+        punctuation = {'·', '—', '–', '|', '/', '&', '×', '>', '<', '↗', '↘', '→', '←', '•'}
+        uncovered = []
+        for page in self.pages:
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            for block in soup.find_all(['p', 'li', 'blockquote']):
+                for text_node in block.find_all(string=True):
+                    value = ' '.join(str(text_node).split())
+                    if not value or value in punctuation or re.fullmatch(r'[\W\d_]+', value):
+                        continue
+                    node = text_node.parent
+                    covered = False
+                    while node and node is not block.parent:
+                        if any(node.has_attr(attr) for attr in localized_attrs):
+                            covered = True
+                            break
+                        node = node.parent
+                    if covered or value in locale_data or value in shared_dictionaries['en']:
+                        continue
+                    if text_node.parent.name in exempt_tags:
+                        continue
+                    uncovered.append((str(page.relative_to(ROOT)), value))
+        self.assertEqual(uncovered, [], f'untranslated paragraph/list text: {uncovered[:30]}')
+
+    def test_page_localization_runtime_and_metadata_cover_all_pages(self):
+        content_js = (ROOT / 'assets/js/content-i18n.js').read_text(encoding='utf-8')
+        self.assertIn('PORTFOLIO_CONTENT_I18N', content_js)
+        runtime = (ROOT / 'assets/js/i18n.js').read_text(encoding='utf-8')
+        self.assertIn("document.querySelectorAll('[data-content-i18n]')", runtime)
+        self.assertIn("document.querySelectorAll('img[data-alt-en]')", runtime)
+        self.assertIn('data-alt-dynamic', runtime)
+        self.assertIn('evidence-card', runtime)
+        self.assertIn("meta[property=\"og:description\"]", runtime)
+        self.assertIn('translatedTitleNode', runtime)
+
+        for page in self.pages:
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            scripts = [script.get('src', '') for script in soup.find_all('script')]
+            with self.subTest(page=page.relative_to(ROOT)):
+                content_index = next((i for i, src in enumerate(scripts) if src.rsplit('/', 1)[-1] == 'content-i18n.js'), None)
+                i18n_index = next((i for i, src in enumerate(scripts) if src.rsplit('/', 1)[-1] == 'i18n.js'), None)
+                self.assertIsNotNone(content_index)
+                self.assertIsNotNone(i18n_index)
+                self.assertLess(content_index, i18n_index)
+                meta = soup.select_one('meta[name="description"]')
+                self.assertIsNotNone(meta)
+                self.assertTrue(all(meta.has_attr('data-description-' + lang) for lang in ('en', 'kk', 'ru', 'zh', 'ja')))
+                og = soup.select_one('meta[property="og:description"]')
+                self.assertIsNotNone(og)
+                self.assertTrue(all(og.has_attr('data-og-description-' + lang) for lang in ('en', 'kk', 'ru', 'zh', 'ja')))
+                for image in soup.find_all('img', alt=True):
+                    if not image.get('alt', '').strip():
+                        continue
+                    self.assertTrue(
+                        image.has_attr('data-alt-dynamic') or all(image.has_attr('data-alt-' + lang) for lang in ('en', 'kk', 'ru', 'zh', 'ja')),
+                        f'image alt missing a locale: {page.relative_to(ROOT)}: {image.get("alt")}'
+                    )
+                for image in soup.select('img[data-alt-dynamic="evidence-card"]'):
+                    self.assertIsNotNone(image.find_parent(class_='evidence-card'))
+
+    def test_all_content_dictionary_elements_have_valid_keys(self):
+        source = (ROOT / 'assets/js/content-i18n.js').read_text(encoding='utf-8')
+        match = re.search(r'window\.PORTFOLIO_CONTENT_I18N\s*=\s*(\{.*\});', source, re.S)
+        self.assertIsNotNone(match)
+        keys = set(json.loads(match.group(1)))
+        for page in self.pages:
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            for element in soup.select('[data-content-i18n]'):
+                self.assertIn(element.get('data-content-i18n'), keys, str(page.relative_to(ROOT)))
 
 
 

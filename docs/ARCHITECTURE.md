@@ -21,3 +21,9 @@ Benefit: uses supported Spotify embed playback without handling audio files. Tra
 
 ## UML sources
 See `docs/uml/` for editable Mermaid use-case/sequence and component diagrams.
+
+
+## Localization architecture (current implementation)
+Shared interface labels, control text and common navigation translations live in `assets/js/i18n.js` (167 matching keys in each of the five locales). Page-specific long-form content is maintained in human-readable JSON fragments under `locales/` and compiled into `assets/js/content-i18n.js`; the page markup references those strings through localization attributes. This covers paragraphs, lists, headings, card/detail descriptions, Evidence captions and explanatory table copy, image alternatives, page titles and description metadata. Language selection updates the document language and metadata and persists the choice in localStorage. The visible Language label/select are a two-column grid with a 16px column gap in `assets/css/tsis-enhancements.css`.
+
+**Current source inventory:** 43 HTML pages, 670 page-content source strings, 851 localized HTML annotations and five locales (`en`, `kk`, `ru`, `zh`, `ja`). Translation completeness is source-tested; human language quality and device/browser layout still require manual review.

@@ -1,3 +1,6 @@
+## Owner confirmation on image permissions (5 December 2026)
+The portfolio owner states that they have permission to use all images currently included in this project. This is an owner-provided confirmation and has not been independently audited in this workspace. Keep the corresponding permission/consent evidence with the submission archive. Existing source URLs, creator/publisher references and attribution notes below are retained for provenance; permission confirmation does not make the portfolio owner the copyright holder.
+
 # Asset Sources and Rights Review
 
 ## Owner-supplied / generated local files
@@ -7,18 +10,18 @@
 | `assets/images/portrait-mass-effect.webp` | AI-generated using a photograph supplied by portfolio owner | Display only in Mass Effect theme. Owner to review likeness and approve publication. |
 | `assets/images/portrait-gta-vice-city.webp` | AI-generated using a photograph supplied by portfolio owner | Display only in GTA VI theme. |
 | `assets/images/portrait-official-007.webp` | AI-generated using a photograph supplied by portfolio owner | Display only in Official / 007 theme. |
-| `assets/images/smart-city-hackathon-team.webp` | Group photograph supplied by portfolio owner | Contains other identifiable people; obtain consent before public deployment. |
+| `assets/images/smart-city-hackathon-team.webp` | Group photograph supplied by portfolio owner | Contains other identifiable people; the owner states permission is available for all project images. Retain evidence of permission/consent for identifiable people before public deployment. |
 
 ## Education images
 
-- NIS Kyzylorda: official image URL `https://schools.nis.edu.kz/storage/news/01M1P2JTHYJCBEH15NJF4QM60C.webp`; article `https://schools.nis.edu.kz/en/school/nzm-qyzylorda/news/2433`. The current site uses the different NIS photo requested by the owner. Confirm reuse terms; the image is remote and needs an internet connection.
+- NIS Kyzylorda: official image URL `https://schools.nis.edu.kz/storage/news/01M1P2JTHYJCBEH15NJF4QM60C.webp`; article `https://schools.nis.edu.kz/en/school/nzm-qyzylorda/news/2433`. The current site uses the different NIS photo requested by the owner. Owner states permission is available for all project images; retain the permission record and source credit. The image is remote and needs an internet connection.
 - KBTU: `https://upload.wikimedia.org/wikipedia/commons/b/b8/Kazakh-British_Technical_University%2C_Almaty_%28P1180218%29.jpg`.
 - School №264: `https://knadmin.beoblood.kz/uploads/264_fe81c74806.jpg`.
 - School №33: `https://avatars.mds.yandex.net/get-altay/11393517/2a0000018da1187600a54b7de0bf49d8b17b/XXL_height`.
 
 ## Media artwork (external hotlinks)
 
-Individual game, anime, film, series and book pages use external artwork URLs copied from the associated collection pages and recorded in `docs/content_manifest.json` (field `image`). The original publisher / distributor / rights holder retains copyright. A public URL is not a licence. Verify educational / public display rights or replace each source with licensed or original artwork before submitting a public deployment.
+Individual game, anime, film, series and book pages use external artwork URLs copied from the associated collection pages and recorded in `docs/content_manifest.json` (field `image`). The original publisher / distributor / rights holder retains copyright. A public URL is not a licence. The owner states permission is available for all project images. Retain evidence for each item and preserve source attribution; the source list below is provenance, not an independent legal opinion.
 
 ## Music
 
@@ -50,7 +53,7 @@ These URLs are retained as historical source/provenance references. The current 
 
 ## Music artist profile photographs (added)
 
-Artist portraits on the Music collection and artist detail pages are loaded at runtime from the public Deezer artist search endpoint (`https://api.deezer.com/search/artist`). The pages use the matching artist profile image returned by Deezer, include a source label/link on detail pages, and retain themed artwork if the lookup fails. The browser request uses the endpoint’s JSONP output because the public API does not provide CORS headers for ordinary `fetch`. Verify Deezer terms and image permissions before public/commercial use.
+Artist portraits on the Music collection and artist detail pages are loaded at runtime from the public Deezer artist search endpoint (`https://api.deezer.com/search/artist`). The pages use the matching artist profile image returned by Deezer, include a source label/link on detail pages, and retain themed artwork if the lookup fails. The browser request uses the endpoint’s JSONP output because the public API does not provide CORS headers for ordinary `fetch`. The owner states permission is available for all project images; keep evidence for artist imagery and continue to follow Deezer platform/API terms.
 
 
 ## Locally authored poster fallback artwork (December 2026)
@@ -73,3 +76,7 @@ These assets are self-hosted and authored as abstract, typographic poster backgr
 
 
 **Current card mapping (4 December 2026):** all five Anime cards and all six Movies & TV cards point to the local SVG artwork above. The corresponding old remote URLs in the provenance table are not used by those card images.
+
+
+## Current project asset and permission status — 5 December 2026
+The portfolio owner has explicitly confirmed permission to use all images in the project. This remains an owner attestation rather than an independent rights audit. Retain the actual permission/consent evidence, especially for identifiable people in the hackathon group photo, and keep original creator/publisher/source attribution. Anime and Movies & TV collection cards use local original SVG title-card illustrations; they are not official promotional posters. Other third-party artwork and school/artist image requests may still rely on external sources or APIs, so verify availability, terms and attributions before deployment. See `docs/CONTENT_PRIVACY_ASSET_REGISTER.md` for the privacy and risk register.

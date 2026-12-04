@@ -40,3 +40,13 @@ Original exact prompts and full AI responses, model/tool names when visible, tim
 - **Evaluation:** the three visual branches are implemented and the new source-level test checks the theme branches, progress controls, evidence link and EN/RU/KK strings. The intro remains once per session, has a `?intro=1` review override and static reduced-motion mode.
 - **Verification:** 22 automated tests pass after this evidence update. Live browser screenshots, peer test and deployed HTTPS behavior remain unverified.
 - **Evidence handling:** include the original full DeepSeek prompt/response pages from Part 3 in the private `03_AI_Evidence.pdf`; this summary does not count as a complete exchange by itself.
+
+
+## Exchange 10 — Five-language content localization and documentation synchronization (5 December 2026)
+
+- **Owner request:** localize the remaining static paragraphs and detail-page descriptions in all five project languages and ensure the project information is reflected throughout the documentation.
+- **Output used:** page-content locale fragments under `locales/`, generated runtime lookup `assets/js/content-i18n.js`, per-page localized annotations and metadata, and the synchronized Markdown records. The source inventory is 167 shared UI keys per locale, 670 page-content source strings with four non-English translations each, and 851 HTML annotations across 43 pages.
+- **Related correction:** the visible Language label and select are laid out in a two-column grid with a 16px gutter; the markup and spacing assertion cover all 43 pages.
+- **Verification:** `python -m unittest discover -s tests -v` reports 33 passing tests; all 8 JavaScript files pass `node --check`.
+- **Limitations:** these are automated source checks. They do not certify native-language quality, text fit on physical devices, cross-browser behavior, peer approval or live deployment. Human review and owner-browser screenshots remain open.
+- **Evidence note:** this is a summary for workflow tracking, not a verbatim transcript. Add the exact chat prompt and complete response to the AI evidence PDF if required by the assignment.

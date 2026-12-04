@@ -13,3 +13,7 @@ For each meaningful exchange, copy the exact user prompt and complete model resp
 - Changes made by student:
 - Verification evidence:
 - Student evaluation (accepted / modified / rejected and why):
+
+
+## Localization / peer-review exchange fields
+For localization work, record the five target locales (EN / KK / RU / ZH-CN / JA-JP), page families covered, source-string and annotation counts, exceptions retained as proper names or technical identifiers, automated coverage results, and the names/roles of human language reviewers. For peer-review work, identify the reviewer only when the owner has supplied that attribution, quote or summarize the feedback accurately, map each finding to a source change, and separate source-tested fixes from visual/manual checks still pending. Do not treat an automated test as proof of translation quality.

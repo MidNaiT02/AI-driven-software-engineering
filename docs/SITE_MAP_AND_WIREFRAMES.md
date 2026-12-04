@@ -7,7 +7,7 @@
   - N7 dossier and utility links
 - Games (`games.html`) -> NFS, Mass Effect, Resident Evil detail pages
 - Music (`music.html`) -> 8 artist detail pages + 3 playlist pages
-- Anime (`anime.html`) -> 4 detail pages
+- Anime (`anime.html`) -> 5 detail pages
 - Movies & TV (`movies.html`) -> 6 detail pages
 - Books (`books.html`) -> 3 detail pages
 - Hotel Booking case study (`hotel-booking.html`)
@@ -47,3 +47,7 @@
 | Footer links                  |
 +-------------------------------+
 ```
+
+
+## Current site map reconciliation — 5 December 2026
+The current source contains **43 HTML pages**: 15 top-level pages and 28 individual game, anime, movie/TV, book, artist and playlist pages. Anime has **5** detail pages (including Cyberpunk: Edgerunners); Movies & TV has 6; Games has 3; Books has 3; Music links to 8 artist pages and 3 playlist pages. Evidence (`evidence.html`) and Galaxy Map (`galaxy-map.html`) are first-class navigation destinations. The header's mobile menu replaces the old horizontally clipped navigation pattern. Theme and language controls remain available in the header; the Language label/select use a 16px grid gutter.

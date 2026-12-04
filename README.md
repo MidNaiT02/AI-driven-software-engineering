@@ -1,6 +1,6 @@
 # Abilkaiyr Akzhigitov — Personal Portfolio
 
-A 41-page static portfolio built with semantic HTML5, modular CSS and vanilla JavaScript. It uses the uploaded hotel-booking project as a visual/technical reference for shared theme state, modular frontend code, a Spotify Embed player and a left-to-right playback wave.
+A 43-page static portfolio built with semantic HTML5, modular CSS and vanilla JavaScript. It uses the uploaded hotel-booking project as a visual/technical reference for shared theme state, modular frontend code, a Spotify Embed player and a left-to-right playback wave.
 
 ## Pages
 
@@ -166,11 +166,15 @@ Image: https://schools.nis.edu.kz/storage/news/01M1P2JTHYJCBEH15NJF4QM60C.webp
 - `hotel-booking.html` — dedicated project case study.
 - `galaxy-map.html`, `terminal.html`, `education.html`, `skills.html`, `learning.html`, `cv.html`, `privacy.html` — utility and profile pages.
 
+## Project team
+
+The Project Team section identifies **Nazgul** (Nazarbayev University) and **Yenlik** (National Medical University named after Toregeldy Sharmanov), using the university information supplied by the portfolio owner.
+
 ## TSIS #01 documentation
 
 See `docs/` for requirements, user stories, backlog iterations, sitemap/wireframes, architecture, UML source, content/privacy/asset register, AI-workflow log, AI evidence source index, intro defect/correction record, test traceability, deployment checklist and reflection draft. `AGENTS.md` documents project conventions and local commands.
 
-**Submission evidence is not yet complete:** teacher checkpoints, original full AI prompt/response captures, peer usability testing, full human-reviewed translations, media permission checks, InfinityFree HTTPS deployment and final live-site screenshots must be completed and attached by the student. Do not treat checklist placeholders as passed evidence.
+**Submission evidence is not yet complete:** teacher checkpoints, original full AI prompt/response captures, peer usability testing, native-speaker translation review, supporting media-permission records, InfinityFree HTTPS deployment and final live-site screenshots must be completed and attached by the student. Do not treat checklist placeholders as passed evidence.
 
 ## Portfolio review fixes (4 December 2026)
 
@@ -179,14 +183,14 @@ The recent peer-review fixes are included in this source package:
 - Standardized the primary navigation across the site and added a compact mobile menu; adjusted the shared header controls and footer wrapping for narrow screens.
 - Corrected the intro logo/progress presentation so the percentage appears once.
 - Made the homepage hero portrait and dossier labels respond to the selected Official, Mass Effect or GTA theme, and improved GTA theme contrast.
-- Added EN/RU/KK/ZH/JA strings for the reviewed calls to action, navigation, team details, Evidence controls and related interface labels. A human review of every page's translation is still required.
+- Extended EN/KK/RU/ZH/JA coverage from the 167 shared interface keys to full source-level page-content localization: 670 unique page-copy strings and 851 annotated elements across all 43 pages. Paragraphs, list items, detail descriptions, headings, captions, image alternatives, page titles and metadata now switch with the language selector. Native-speaker review remains required.
 - Replaced Anime and Movies & TV card/detail poster hotlinks with original local SVG title-card artwork; ensured television-series cards are visible. These are original interpretations, not official key art.
 - Reworked the Evidence gallery so all 54 screenshots have distinct titles/descriptions and are covered by the category filters and keyboard-accessible lightbox.
 - Added the two team entries supplied by the portfolio owner: Nazgul (Nazarbayev University) and Yenlik (National Medical University named after Toregeldy Sharmanov).
 - Reduced the Galaxy Map planet marker to the intended compact size to prevent it obscuring the hero initials.
-- Added explicit 14px right margin between the visible Language label and selector on all 43 HTML pages; the label uses a dedicated .language-label class.
+- Reworked the visible Language label and selector into a two-column grid with a 16px gutter on all 43 HTML pages; the label uses a dedicated .language-label class.
 
-**Verification:** `python -m unittest discover -s tests -v` passes 29 tests; all seven JavaScript files pass `node --check`. A Chromium DOM harness checked the main pages at 375px and the homepage at 1440px, all three homepage themes, mobile navigation, a Kazakh interface change, Evidence filtering/lightbox behavior and the Galaxy Map marker. This harness embeds the local page markup/styles/scripts and is not a substitute for a normal-origin cross-browser, peer or deployed-site test. See `docs/test-run.log` and `docs/TEST_TRACEABILITY.md`.
+**Verification (5 December 2026):** `python -m unittest discover -s tests -v` passes 33 tests; all JavaScript files pass `node --check`. The latest spacing rule is source-tested as a two-column CSS grid with a 16px gutter. Browser navigation was blocked in the current editing environment, so the latest 16px spacing change still needs a screenshot check in the owner’s browser at mobile and desktop widths. See `docs/test-run.log` and `docs/TEST_TRACEABILITY.md`.
 
 ## Intro defect and evidence record
 
@@ -194,9 +198,11 @@ The Evidence page (`evidence.html`) now records the user-reported intro issue, s
 
 ## Image and attribution notes
 
+The portfolio owner states that they have permission to use all images currently included in the project. This is an owner-provided confirmation; keep the permission/consent evidence and original source attribution in the submission archive. It is not an independent legal audit.
+
 - Theme portraits and Smart City Kyzylorda team photo were supplied / generated for this project; ask all identifiable teammates for consent before public release.
 - NIS Kyzylorda education photo: official school media URL `https://schools.nis.edu.kz/storage/news/01M1P2JTHYJCBEH15NJF4QM60C.webp`, source article `https://schools.nis.edu.kz/en/school/nzm-qyzylorda/news/2433`. Confirm reuse permissions.
-- Other external posters, school photos and media artwork are copyright of their respective owners. Source URLs are included in pages or this register where known; a URL is not a licence. Replace or obtain permission before public launch.
+- Other external posters, school photos and media artwork remain copyright of their respective owners. The portfolio owner states that permission is available for all included images; retain the permission evidence and source attribution before public launch.
 
 
 ## Individual detail pages
@@ -226,7 +232,22 @@ Static test coverage is documented in `docs/TEST_TRACEABILITY.md` and the latest
 ## Additional languages (4 December 2026)
 
 - Added Simplified Chinese (`zh-CN`) and Japanese (`ja-JP`) to the shared language selector across all 43 HTML pages.
-- Added complete translations for the 167 shared interface dictionary entries, plus localized copy and meta descriptions for the existing individual collection detail pages.
+- Added full source-level page-content localization: 167 shared interface keys per locale plus 670 unique page-content strings across 43 pages. This includes collection and detail descriptions, paragraphs, list items, headings, Evidence tables/captions, image alternatives and page metadata.
 - Language selection is saved in local storage for English, Kazakh, Russian, Simplified Chinese and Japanese.
 - Added system CJK font fallbacks and reset tight Latin heading letter-spacing for Chinese and Japanese text.
 - The localized text is a first-pass translation and should receive a native-speaker review before public submission.
+
+## Bekzat's peer review
+
+The owner identified the detailed Linux / Chrome desktop-and-mobile review supplied in the project conversation as feedback from friend Bekzat. Implemented fixes and remaining verification are tracked in `docs/BEKZAT_PEER_REVIEW.md` and `docs/AGILE_BACKLOG.md`. Source-level five-language localization is complete; native-speaker review and manual visual verification remain pending.
+
+
+## Full five-language content localization (5 December 2026)
+
+See `docs/LOCALIZATION_STATUS.md` for scope and audit details. The current source contains 670 page-local source strings with four translations each, 851 localized HTML element annotations, 43 localized metadata descriptions and localized non-empty image alternatives. The 54 Evidence gallery image alternatives are generated from their localized captions. Automated tests check paragraph/list coverage, dictionary-key integrity, script load order, page metadata and image-alt locale handling. Original proper names, creative-work titles, brands, code and technical identifiers remain identifiable. Translation quality still needs human review by fluent speakers; automated source coverage is not a certification of natural language.
+
+
+## Documentation synchronization — 5 December 2026
+All project Markdown files have been reviewed and synchronized with the current five-language source snapshot. The current localization inventory is 167 shared UI keys per locale, 670 page-content source strings with four non-English translations each, and 851 HTML annotations across 43 pages. The visible Language label and selector use a two-column grid with a 16px gutter. The owner confirms permission to use the included images; that confirmation is recorded as an owner attestation and should be retained with supporting permission/consent evidence and source attribution. Bekzat's supplied peer feedback and the current disposition are in `docs/BEKZAT_PEER_REVIEW.md`.
+
+The package's latest local verification is **33 Python tests passed** and **8 JavaScript syntax checks passed**. These are source-level checks. Native-speaker proofreading, manual browser review of the latest selector spacing and long translated text, peer retesting, teacher checkpoints, and public HTTPS deployment remain open until real evidence is recorded.

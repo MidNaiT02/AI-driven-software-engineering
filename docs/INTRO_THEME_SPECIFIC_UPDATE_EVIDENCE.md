@@ -30,7 +30,7 @@
 ## TSIS #01 mapping
 
 - **T4 — Vibe-coded implementation:** theme-specific intro code and documented design iteration.
-- **T5 — Multilingual and accessible experience:** evidence text is translated EN/KK/RU; reduced-motion static mode is preserved. Complete site-wide human translation review is still required.
+- **T5 — Multilingual and accessible experience:** evidence text is translated in the five shared locale dictionaries (EN/KK/RU/ZH/JA); reduced-motion static mode is preserved. Complete site-wide human translation review is still required.
 - **T6 — Testing and quality:** regression test added; automated tests passed. Manual browser, keyboard, mobile, peer and live-site checks remain pending.
 - **T7 — AI workflow and review:** source prompt is preserved in the DeepSeek export; include its complete prompt/response and student evaluation in `03_AI_Evidence.pdf`. This record is a supplement, not a substitute for six complete exchanges.
 - **T8 — Deployment and launch:** not satisfied by this local implementation. Capture the intro on the public HTTPS deployment and record final release details.
@@ -38,3 +38,7 @@
 ## Honest status
 
 **Implemented and source-tested; browser visual validation and deployed validation pending.** Do not label the intro “fully browser tested” until you personally verify the preview in desktop and mobile browsers and capture genuine screenshots or a screen recording.
+
+
+## Later project-wide regression run — 5 December 2026
+The 22-test figure above is the result recorded at the time of this intro-specific iteration. The current project-wide suite has since grown to **33 passing Python tests**, and all 8 JavaScript files pass `node --check`. Intro-related source assertions still cover the three theme branches, single progress indicator, skip/replay/reduced-motion handling and translated evidence copy. A genuine owner-browser or deployed-site visual recording remains outstanding.

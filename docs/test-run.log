@@ -1,36 +1,50 @@
-Portfolio verification log
-Date: 2026-12-04
-Project: Abilkaiyr personal portfolio
+test_all_content_dictionary_elements_have_valid_keys (test_site.PortfolioChecks.test_all_content_dictionary_elements_have_valid_keys) ... ok
+test_all_interest_pages_have_return_navigation (test_site.PortfolioChecks.test_all_interest_pages_have_return_navigation) ... ok
+test_all_local_html_links_resolve (test_site.PortfolioChecks.test_all_local_html_links_resolve) ... ok
+test_all_pages_have_theme_and_language_controls (test_site.PortfolioChecks.test_all_pages_have_theme_and_language_controls) ... ok
+test_all_static_paragraphs_are_localized_in_all_five_languages (test_site.PortfolioChecks.test_all_static_paragraphs_are_localized_in_all_five_languages) ... ok
+test_asset_register_mentions_group_consent_and_media_rights (test_site.PortfolioChecks.test_asset_register_mentions_group_consent_and_media_rights) ... ok
+test_chinese_and_japanese_locales_are_offered_on_all_pages_and_localized_fields_exist (test_site.PortfolioChecks.test_chinese_and_japanese_locales_are_offered_on_all_pages_and_localized_fields_exist) ... ok
+test_collection_posters_are_local_and_tv_series_are_visible (test_site.PortfolioChecks.test_collection_posters_are_local_and_tv_series_are_visible) ... ok
+test_css_files_parse_without_css_syntax_errors (test_site.PortfolioChecks.test_css_files_parse_without_css_syntax_errors) ... ok
+test_documents_and_editable_diagrams_exist (test_site.PortfolioChecks.test_documents_and_editable_diagrams_exist) ... ok
+test_edgerunners_page_and_intro_exist (test_site.PortfolioChecks.test_edgerunners_page_and_intro_exist) ... ok
+test_evidence_filters_and_lightbox_cover_all_54_screenshots (test_site.PortfolioChecks.test_evidence_filters_and_lightbox_cover_all_54_screenshots) ... ok
+test_evidence_page_includes_uploaded_screenshots_and_tsis_matrix (test_site.PortfolioChecks.test_evidence_page_includes_uploaded_screenshots_and_tsis_matrix) ... ok
+test_five_locale_guidance_and_bekzat_review_are_documented (test_site.PortfolioChecks.test_five_locale_guidance_and_bekzat_review_are_documented) ... ok
+test_html_pages_have_title_main_and_skip_link (test_site.PortfolioChecks.test_html_pages_have_title_main_and_skip_link) ... ok
+test_individual_content_page_counts (test_site.PortfolioChecks.test_individual_content_page_counts) ... ok
+test_intro_evidence_copy_has_all_five_translations (test_site.PortfolioChecks.test_intro_evidence_copy_has_all_five_translations) ... ok
+test_intro_has_replay_and_reduced_motion_handling (test_site.PortfolioChecks.test_intro_has_replay_and_reduced_motion_handling) ... ok
+test_intro_has_single_progress_indicator_and_theme_specific_labels (test_site.PortfolioChecks.test_intro_has_single_progress_indicator_and_theme_specific_labels) ... ok
+test_intro_has_three_theme_specific_visual_treatments_and_progress (test_site.PortfolioChecks.test_intro_has_three_theme_specific_visual_treatments_and_progress) ... ok
+test_intro_review_override_and_static_reduced_motion_are_documented (test_site.PortfolioChecks.test_intro_review_override_and_static_reduced_motion_are_documented) ... ok
+test_language_label_and_selector_have_explicit_visible_spacing (test_site.PortfolioChecks.test_language_label_and_selector_have_explicit_visible_spacing) ... ok
+test_local_assets_resolve_and_images_have_alt_text (test_site.PortfolioChecks.test_local_assets_resolve_and_images_have_alt_text) ... ok
+test_music_artist_tiles_have_photo_queries (test_site.PortfolioChecks.test_music_artist_tiles_have_photo_queries) ... ok
+test_music_pages_embed_spotify_and_have_canvas (test_site.PortfolioChecks.test_music_pages_embed_spotify_and_have_canvas) ... ok
+test_page_localization_runtime_and_metadata_cover_all_pages (test_site.PortfolioChecks.test_page_localization_runtime_and_metadata_cover_all_pages) ... ok
+test_playlist_pages_select_their_own_playlist (test_site.PortfolioChecks.test_playlist_pages_select_their_own_playlist) ... ok
+test_project_team_members_and_university_details (test_site.PortfolioChecks.test_project_team_members_and_university_details) ... ok
+test_shared_primary_navigation_is_uniform_and_mobile_ready (test_site.PortfolioChecks.test_shared_primary_navigation_is_uniform_and_mobile_ready) ... ok
+test_terminal_is_allow_list_only (test_site.PortfolioChecks.test_terminal_is_allow_list_only) ... ok
+test_theme_default_and_media_assets (test_site.PortfolioChecks.test_theme_default_and_media_assets) ... ok
+test_theme_default_and_motion_accessibility (test_site.PortfolioChecks.test_theme_default_and_motion_accessibility) ... ok
+test_theme_portraits_are_exclusive_and_local (test_site.PortfolioChecks.test_theme_portraits_are_exclusive_and_local) ... ok
 
-Automated checks performed after the peer-review fixes:
-- Python unittest discovery (`python -m unittest discover -s tests -v`): 29 tests passed, 0 failed.
-- JavaScript syntax (`node --check`): all 7 files in `assets/js/` passed.
-- HTML/source checks: 43 HTML pages checked by the test suite.
-- CSS/source checks: local stylesheets parsed and responsive/theme assertions passed.
-- Language selector spacing: the visible label uses a dedicated .language-label class with an explicit 14px right margin before the select; the regression test checks the markup and CSS on all 43 pages.
-- Local routes, assets, page navigation, team details, poster manifest paths and regression assertions passed.
-- Evidence page: 54 screenshot cards; distinct titles/descriptions; category filtering and keyboard lightbox source checks passed.
+----------------------------------------------------------------------
+Ran 33 tests in 1.838s
 
-Chromium DOM harness checks (4 December 2026):
-- Main pages checked at 375px: index, games, music, anime, movies, books, Galaxy Map and Evidence; no horizontal overflow.
-- Homepage checked at 1440px; footer content width matched its container.
-- Official, Mass Effect and GTA homepage themes checked at 375px; no horizontal overflow and local theme portraits loaded.
-- Mobile menu expanded and exposed the eight shared primary links.
-- Kazakh language change updated the tested CTA and footer strings.
-- Evidence filter reduced the displayed cards as expected; lightbox opened, ArrowRight advanced the item and Escape closed it.
-- Galaxy Map planet marker measured 24×24px.
-- No JavaScript errors were observed in the harness.
+OK
 
-Verification limitation:
-- The Chromium check used page markup, local styles and scripts embedded in a DOM harness because direct local-origin navigation was blocked in this environment. It is useful interaction/layout evidence, but it is not a full normal-origin browser session, cross-browser audit, Lighthouse report or deployed-site test.
-- A manual test with at least one other person, owner confirmation of names/university wording, human review of every EN/KK/RU page, media consent/licensing checks, instructor checkpoints and InfinityFree HTTPS deployment remain outstanding.
+JavaScript syntax checks (5 December 2026):
+PASS node --check assets/js/artist.js
+PASS node --check assets/js/content-i18n.js
+PASS node --check assets/js/evidence.js
+PASS node --check assets/js/i18n.js
+PASS node --check assets/js/intro.js
+PASS node --check assets/js/music.js
+PASS node --check assets/js/site.js
+PASS node --check assets/js/terminal.js
 
-TSIS #01 remaining submission requirements:
-- Confirm the published team names and university wording with the people concerned before public release.
-- Human-review all English/Kazakh/Russian content and page metadata.
-- Confirm consent and licences for identifiable people, school images, artist portraits and media artwork.
-- Preserve at least 6 complete AI prompt/response exchanges and document review decisions.
-- Perform manual usability testing with at least one other person and record results.
-- Run a full browser and accessibility review; capture Lighthouse/performance results.
-- Deploy to a free InfinityFree HTTPS subdomain; capture live screenshots and final commit/release.
-- Complete a 400–600 word reflection and assemble all five required submission items.
+Browser validation: NOT RUN for this full copy update. The current expanded five-language text and latest selector gutter need visual confirmation in a normal browser at 360px, 375px, 768px and desktop widths.

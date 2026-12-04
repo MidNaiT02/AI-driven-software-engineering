@@ -9,7 +9,7 @@ An original, responsive personal website that presents Abilkaiyr Akzhigitov’s 
 - Visitor goals: understand the student’s profile, inspect real project evidence, browse interests, change language/theme, and find a safe contact method.
 
 ## Scope
-Static, multi-page HTML/CSS/Vanilla JavaScript portfolio with category indexes, individual detail pages, theme persistence, EN/KK/RU interface support, Spotify embeds, a command allow-list terminal, Galaxy Map, case study and printable CV.
+Static, multi-page HTML/CSS/Vanilla JavaScript portfolio with category indexes, individual detail pages, theme persistence, EN/KK/RU/ZH/JA interface support, Spotify embeds, a command allow-list terminal, Galaxy Map, case study and printable CV.
 
 ## Constraints and exclusions
 - No paid hosting or domain purchase; TSIS specifies InfinityFree free hosting/subdomain.
@@ -47,6 +47,7 @@ Static, multi-page HTML/CSS/Vanilla JavaScript portfolio with category indexes, 
 | NFR-06 | Security | No secrets embedded; no eval or dynamic code execution; safe external link rel attributes. |
 | NFR-07 | Maintainability | Shared styles/scripts; consistent naming; docs and editable diagrams. |
 | NFR-08 | Reliability | Local media fallbacks; graceful Spotify failure; all internal routes resolve. |
+| NFR-09 | Localization | English, Kazakh, Russian, Simplified Chinese and Japanese. Every user-facing page paragraph, heading, caption, control label, accessible name and metadata field must have a reviewed translation; proper names and product titles may remain unchanged. |
 
 ## User stories and Given / When / Then acceptance criteria
 - US-01 (visitor profile): Given I open Home, when the page loads, then I can identify the student, programme, achievement and project links. **AC-01:** The home page contains an introduction, KBTU/major reference, achievement and project entry point.
@@ -63,7 +64,7 @@ Static, multi-page HTML/CSS/Vanilla JavaScript portfolio with category indexes, 
 1. [HIGH] Requirements, privacy boundary and sitemap.
 2. [HIGH] Home, education, achievement, project and hobby indexes.
 3. [HIGH] Three theme system and matching portraits.
-4. [HIGH] EN/KK/RU language selector and common translations.
+4. [HIGH] EN/KK/RU/ZH/JA language selector and common translations.
 5. [HIGH] Responsive navigation and accessibility basics.
 ### Iteration 2 — Evidence and polish
 1. [HIGH] Individual interest detail pages and music playlists.
@@ -72,3 +73,7 @@ Static, multi-page HTML/CSS/Vanilla JavaScript portfolio with category indexes, 
 4. [HIGH] Browser manual review, peer feedback, corrections, deployment and reflection.
 
 Teacher checkpoint changes must be added by the student after each actual supervision meeting; no checkpoint approval is assumed in this document.
+
+
+## Five-language acceptance clarification — 5 December 2026
+FR-09 and NFR-09 apply to the complete user-facing site, not only the header or shared controls. The current source inventory contains 167 shared UI keys per locale, 670 page-content source strings with Kazakh, Russian, Simplified Chinese and Japanese translations, and 851 localized HTML annotations across 43 pages. Acceptance includes paragraph/list/blockquote copy, section labels, collection and detail descriptions, Evidence text, non-empty image alternatives, page titles, standard descriptions and Open Graph descriptions. Approved original names, titles, brands, URLs and technical identifiers may remain unchanged. Automated source coverage is implemented; a fluent-speaker quality review and viewport visual review are separate acceptance activities and remain pending.

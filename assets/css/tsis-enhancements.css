@@ -1135,19 +1135,25 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { font-famil
 html[lang="ja-JP"] body { font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; }
 html[lang="ja-JP"] h1, html[lang="ja-JP"] h2, html[lang="ja-JP"] h3 { font-family: "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", sans-serif; letter-spacing: 0; }
 
-/* Reliable visible spacing for the language label and selector. */
+/* Keep the visible Language label clearly separated from its select control.
+   A two-column grid creates a real 16px gutter at every viewport size. */
 .language-control {
-  display: inline-flex !important;
+  display: inline-grid !important;
+  grid-template-columns: max-content max-content !important;
   align-items: center !important;
-  gap: 0 !important;
+  column-gap: 16px !important;
+  row-gap: 0 !important;
+  white-space: nowrap !important;
+  min-width: max-content !important;
 }
 .language-control > .language-label {
-  display: inline-block !important;
-  flex: 0 0 auto !important;
-  margin-right: 14px !important;
+  display: block !important;
+  margin: 0 !important;
+  min-width: max-content !important;
   white-space: nowrap !important;
 }
 .language-control > .language-select {
-  flex: 0 0 auto !important;
+  display: block !important;
+  flex: none !important;
   margin: 0 !important;
 }
